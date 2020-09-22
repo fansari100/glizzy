@@ -132,6 +132,9 @@ public class Player : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Resets the player's state.
+    /// </summary>
     public void Reset()
     {
         StartPower(Power.Normal);

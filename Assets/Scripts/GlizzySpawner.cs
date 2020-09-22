@@ -18,6 +18,7 @@ public class GlizzySpawner : MonoBehaviour
     private float _spawnTime = 0f;
     private float _playTime = 0f;
     private float _spawnGap = 0.5f;
+    private float _gravity = 1f;
 
     void Start()
     {
@@ -38,11 +39,15 @@ public class GlizzySpawner : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Updates the difficulty (spawn rate and falling speed).
+    /// </summary>
     private void UpdateDifficulty()
     {
         _playTime += Time.deltaTime;
         _spawnTime += Time.deltaTime;
         _spawnGap = 0.5f - (_playTime / 300f);
+        _gravity = (_playTime + 20f) / 20f;
     }
 
     /// <summary>
@@ -52,7 +57,6 @@ public class GlizzySpawner : MonoBehaviour
     {
         string name = "";
         Color color = Color.white;
-        float gravity = (_playTime + 20f) / 20f;
         
         int rand = Random.Range(0, 1000);
         switch (rand)
@@ -81,7 +85,7 @@ public class GlizzySpawner : MonoBehaviour
 
         GameObject instantiated = Instantiate(GlizzyPrefab, GetRandomPosition(), GlizzyPrefab.transform.rotation);
         Glizzy glizzy = instantiated.GetComponent<Glizzy>();
-        glizzy.SetGravity(gravity);
+        glizzy.SetGravity(_gravity);
         glizzy.SetColor(color);
         glizzy.Player = Player;
         glizzy.name = Player.Power == Power.Magnet ? "glizzy" : name;
@@ -105,5 +109,6 @@ public class GlizzySpawner : MonoBehaviour
         _spawnTime = 0f;
         _playTime = 0f;
         _spawnGap = 0.5f;
+        _gravity = 1f;
     }
 }
