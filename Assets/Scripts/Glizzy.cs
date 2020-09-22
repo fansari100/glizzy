@@ -15,10 +15,13 @@ public class Glizzy : MonoBehaviour
 
     void Update()
     {
-        Move(Player.Power);
+        _power = _power == Power.Magnet ? _power : Player.Power;
+        name = _power == Power.Magnet ? "glizzy" : name;
+        tag = _power == Power.Freeze ? "frozen" : tag;
+        Move(_power);
         if (transform.position.y < -GlizzySpawner.ScreenBounds.y)
         {
-            if (gameObject.name != "poison")
+            if (SpriteRenderer.color == Color.white || SpriteRenderer.color == Color.yellow)
             {
                 EndGame();
             }
@@ -35,7 +38,7 @@ public class Glizzy : MonoBehaviour
         {
             _power = power;
         }
-        switch (_power)
+        switch (power)
         {
             case Power.Magnet:
                 MoveMagnet();
@@ -54,7 +57,7 @@ public class Glizzy : MonoBehaviour
 
     private void MoveFreeze()
     {
-
+        Rigidbody.gravityScale = 0.5f;
     }
 
     public void SetColor(Color color)

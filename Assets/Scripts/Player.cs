@@ -22,7 +22,6 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        //TiltMove();
         if (Power != Power.Normal)
         {
             UpdatePower();
@@ -30,31 +29,20 @@ public class Player : MonoBehaviour
         if (IsActive)
         {
             MouseMove();
+            //TiltMove();
+            //DragMove();
         }
-        /*
-        #if UNITY_IOS
-            TiltMove();
-        #else
-            MouseMove();
-        #endif
-        */
+    }
 
-        /*
-        if (Input.touchCount > 0) 
-        {
-            Touch touch = Input.GetTouch(0); // get first touch since touch count is greater than zero
-            
-            if (touch.phase == TouchPhase.Moved) 
-            {
-                // get the touch position from the screen touch to world point
-                Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
-                touchedPos.y = transform.position.y;
-                // lerp and set the position of the current object to that of the touch, but smoothly over time.
-                transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed);
+    void OnTriggerEnter2D(Collider2D collider)
+    {
+        EatGlizzy(collider.gameObject);
+    }
 
-            }
-        }
-        */
+    private void SetPower(Power power)
+    {
+        _startTime = 0f;
+        Power = power;
     }
 
     private void UpdatePower()
@@ -63,7 +51,6 @@ public class Player : MonoBehaviour
         if (_startTime >= _duration)
         {
             Power = Power.Normal;
-            _startTime = 0;
         }
     }
 
@@ -79,9 +66,19 @@ public class Player : MonoBehaviour
         transform.position = new Vector3(mousePos.x, transform.position.y, transform.position.z);
     }
 
-    void OnTriggerEnter2D(Collider2D collider)
+    private void DragMove()
     {
-        EatGlizzy(collider.gameObject);
+        if (Input.touchCount > 0) 
+        {
+            Touch touch = Input.GetTouch(0);
+            if (touch.phase == TouchPhase.Moved) 
+            {
+                Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
+                touchedPos.y = transform.position.y;
+                transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed);
+
+            }
+        }
     }
 
     private void EatGlizzy(GameObject glizzy)
@@ -92,7 +89,10 @@ public class Player : MonoBehaviour
                 GameManager.EndGame();
                 break;
             case "magnet":
-                Power = Power.Magnet;
+                SetPower(Power.Magnet);
+                goto default;
+            case "freeze":
+                SetPower(Power.Freeze);
                 goto default;
             default:
                 GameManager.Score += glizzy.name == "golden" ? 5 : 1;

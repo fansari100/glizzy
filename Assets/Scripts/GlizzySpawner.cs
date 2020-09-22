@@ -25,8 +25,11 @@ public class GlizzySpawner : MonoBehaviour
         spawnGap = 0.5f - (playTime / 300f);
         if (spawnTime >= spawnGap)
         {
-            SpawnGlizzy();
-            spawnTime = 0f;
+            if (Player.Power == Power.Freeze || GameObject.FindGameObjectsWithTag("frozen").Length == 0)
+            {
+                SpawnGlizzy();
+                spawnTime = 0f;
+            }
         }
     }
 
@@ -49,6 +52,10 @@ public class GlizzySpawner : MonoBehaviour
                 break;
             case int n when (rand >= 800):
                 name = "magnet";
+                color = Color.green;
+                break;
+            case int n when (rand >= 750):
+                name = "freeze";
                 color = Color.blue;
                 break;
             default:
