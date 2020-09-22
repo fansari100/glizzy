@@ -1,17 +1,23 @@
 ﻿using UnityEngine;
-using System.Collections;
 
+/// <summary>
+/// Spawns Glizzies.
+/// </summary>
 public class GlizzySpawner : MonoBehaviour
 {
     [SerializeField] private GameObject GlizzyPrefab;
     [SerializeField] private Player Player;
     [SerializeField] private float Border;
 
+    /// <summary>
+    /// The screenbound in world values.
+    /// </summary>
+    /// <value>Gets/Sets ScreenBounds</value>
     public static Vector3 ScreenBounds {get; set;}
 
-    private float spawnTime = 0f;
-    private float playTime = 0f;
-    private float spawnGap = 0.5f;
+    private float _spawnTime = 0f;
+    private float _playTime = 0f;
+    private float _spawnGap = 0.5f;
 
     void Start()
     {
@@ -20,24 +26,33 @@ public class GlizzySpawner : MonoBehaviour
 
     void Update()
     {
-        playTime += Time.deltaTime;
-        spawnTime += Time.deltaTime;
-        spawnGap = 0.5f - (playTime / 300f);
-        if (spawnTime >= spawnGap)
+        UpdateDifficulty();
+        if (_spawnTime >= _spawnGap)
         {
+            // We don't want to spawn Glizzies while there are still frozen ones dropping.
             if (Player.Power == Power.Freeze || GameObject.FindGameObjectsWithTag("frozen").Length == 0)
             {
                 SpawnGlizzy();
-                spawnTime = 0f;
+                _spawnTime = 0f;
             }
         }
     }
 
+    private void UpdateDifficulty()
+    {
+        _playTime += Time.deltaTime;
+        _spawnTime += Time.deltaTime;
+        _spawnGap = 0.5f - (_playTime / 300f);
+    }
+
+    /// <summary>
+    /// Spawns a random Glizzy.
+    /// </summary>
     private void SpawnGlizzy()
     {
         string name = "";
         Color color = Color.white;
-        float gravity = (playTime + 20f) / 20f;
+        float gravity = (_playTime + 20f) / 20f;
         
         int rand = Random.Range(0, 1000);
         switch (rand)
@@ -72,16 +87,23 @@ public class GlizzySpawner : MonoBehaviour
         glizzy.name = Player.Power == Power.Magnet ? "glizzy" : name;
     }
 
+    /// <summary>
+    /// Returns a random position on the top of the screen to spawn.
+    /// </summary>
+    /// <returns>A Vector3 containing a point on the top of the screen.</returns>
     private Vector3 GetRandomPosition()
     {
         float x = Random.Range(-(ScreenBounds.x * Border), ScreenBounds.x * Border);
         return new Vector3(x, ScreenBounds.y, transform.position.z);
     }
 
+    /// <summary>
+    /// Resets the difficulty values.
+    /// </summary>
     public void Reset()
     {
-        spawnTime = 0f;
-        playTime = 0f;
-        spawnGap = 0.5f;
+        _spawnTime = 0f;
+        _playTime = 0f;
+        _spawnGap = 0.5f;
     }
 }
