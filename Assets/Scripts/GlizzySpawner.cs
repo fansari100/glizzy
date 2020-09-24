@@ -63,7 +63,7 @@ public class GlizzySpawner : MonoBehaviour
         _playTime += Time.deltaTime;
         _spawnTime += Time.deltaTime;
         _spawnGap = 0.5f - (_playTime / 300f);
-        _speed = 5f + _playTime * 1.01f;
+        _speed = 5f + _playTime * 1.001f;
     }
 
     /// <summary>
@@ -88,13 +88,13 @@ public class GlizzySpawner : MonoBehaviour
         int rand = Random.Range(0, 100);
         switch (rand)
         {
-            case int n when (rand >= 90):
+            case int n when (rand >= 98):
                 index = Random.Range(2, 4);
                 break;
             case int n when (rand >= 96):
                 index = Random.Range(4, 6);
                 break;
-            case int n when (rand >= 80):
+            case int n when (rand >= 70):
                 index = 1;
                 break;
         }

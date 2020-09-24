@@ -35,11 +35,19 @@ public class GameManager : MonoBehaviour
     /// </summary>
     void Start()
     {
+        InitializeActiveGlizzies();
+        Score = 0;
+    }
+
+    /// <summary>
+    /// Initializes the counts for each Glizzy.Type.
+    /// </summary>
+    private void InitializeActiveGlizzies()
+    {
         ActiveGlizzies = new Dictionary<Glizzy.Type, int>();
         ActiveGlizzies[Glizzy.Type.Normal] = 0;
         ActiveGlizzies[Glizzy.Type.Magnetic] = 0;
         ActiveGlizzies[Glizzy.Type.Frozen] = 0;
-        Score = 0;
     }
 
     /// <summary>
@@ -59,8 +67,8 @@ public class GameManager : MonoBehaviour
     public void ResetGame()
     {
         GlizzySpawner.Reset();
-        Reset();
         Player.Reset();
+        Reset();
     }
 
     /// <summary>
@@ -83,10 +91,7 @@ public class GameManager : MonoBehaviour
         Score = 0;
         ClearGlizzies();
         RetryButton.SetActive(false);
+        InitializeActiveGlizzies();
         Time.timeScale = 1f;
-        foreach (Glizzy.Type type in ActiveGlizzies.Keys)
-        {
-            ActiveGlizzies[type] = 0;
-        }
     }
 }
