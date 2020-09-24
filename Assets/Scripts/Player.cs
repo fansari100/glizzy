@@ -5,37 +5,40 @@
 /// </summary>
 public class Player : MonoBehaviour
 {
-    [SerializeField] private float Speed;
-    [SerializeField] private Rigidbody2D RigidBody;
-    [SerializeField] private GameManager GameManager;
+    /// <summary>
+    /// Represents the Player's PowerManager.
+    /// </summary>
+    /// <value>Gets/Sets _powerManager.</value>
+    public PowerManager PowerManager
+    {
+        get => _powerManager;
+        private set => _powerManager = value;
+    }
 
     /// <summary>
-    /// Represents whether the player can move.
+    /// Represents whether the Player can move.
     /// </summary>
     /// <value>Gets/Sets IsActive.</value>
     public bool IsActive {get; set;}
+
+    [SerializeField] private float Speed;
+    [SerializeField] private Rigidbody2D RigidBody;
+    [SerializeField] private GameManager GameManager;
+    [SerializeField] private PowerManager _powerManager;
+
     /// <summary>
-    /// Represents the player's current power.
+    /// Sets the Player as active.
     /// </summary>
-    /// <value>Gets/Sets Power.</value>
-    public Power Power {get; set;}
-
-    private float _powerStart;
-    private float _powerDuration;
-
     void Start()
     {
-        Power = Power.Normal;
         IsActive = true;
-        _powerDuration = 5f;
     }
 
+    /// <summary>
+    /// Handles movement input.
+    /// </summary>
     void Update()
     {
-        if (Power != Power.Normal)
-        {
-            UpdatePower();
-        }
         if (IsActive)
         {
             MouseMove();
@@ -44,32 +47,13 @@ public class Player : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Eats the Glizzy the Player collided with.
+    /// </summary>
+    /// <param name="collider"></param>
     void OnTriggerEnter2D(Collider2D collider)
     {
-        EatGlizzy(collider.gameObject);
-    }
-
-    /// <summary>
-    /// Starts the countdown for the player's new Power.
-    /// </summary>
-    /// <param name="power">The player's new Power.</param>
-    private void StartPower(Power power)
-    {
-        _powerStart = 0f;
-        Power = power;
-    }
-
-    /// <summary>
-    /// Updates the status of the player's Power.
-    /// </summary>
-    private void UpdatePower()
-    {
-        _powerStart += Time.deltaTime;
-        // Reset if duration has passed
-        if (_powerStart >= _powerDuration)
-        {
-            Power = Power.Normal;
-        }
+        EatGlizzy(collider.GetComponent<Glizzy>());
     }
 
     /// <summary>
@@ -109,32 +93,26 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Eats a glizzy calculates effects.
+    /// Eats a Glizzy and applies its effects.
     /// </summary>
     /// <param name="glizzy">The Glizzy eaten.</param>
-    private void EatGlizzy(GameObject glizzy)
+    private void EatGlizzy(Glizzy glizzy)
     {
-        switch(glizzy.name)
+        GameManager.Score += glizzy.Score;
+        if (glizzy.Power != PowerManager.Power.Normal)
         {
-            case "poison":
-                GameManager.EndGame();
-                break;
-            case "magnet":
-                StartPower(Power.Magnet);
-                goto default;
-            case "freeze":
-                StartPower(Power.Freeze);
-                goto default;
-            default:
-                GameManager.Score += glizzy.name == "golden" ? 5 : 1;
-                Destroy(glizzy);
-                break;
+            PowerManager.ActivatePower(glizzy.Power);
         }
+        GameManager.ActiveGlizzies[glizzy.Status]--;
+        Destroy(glizzy.gameObject);
     }
 
+    /// <summary>
+    /// Resets the Player's state.
+    /// </summary>
     public void Reset()
     {
-        StartPower(Power.Normal);
+        PowerManager.Reset();
         IsActive = true;
     }
 }
