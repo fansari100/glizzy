@@ -10,7 +10,7 @@ public class GlizzySpawner : MonoBehaviour
     [SerializeField] private GameManager GameManager;
     [SerializeField] private float _spawnWidth;
     [SerializeField] private float _spawnGap;
-    [SerializeField] private float _gravity;
+    [SerializeField] private float _speed;
 
     private float _playTime;
     private float _spawnTime;
@@ -63,7 +63,7 @@ public class GlizzySpawner : MonoBehaviour
         _playTime += Time.deltaTime;
         _spawnTime += Time.deltaTime;
         _spawnGap = 0.5f - (_playTime / 300f);
-        _gravity = (_playTime + 20f) / 20f;
+        _speed = 5f + _playTime * 1.01f;
     }
 
     /// <summary>
@@ -72,9 +72,9 @@ public class GlizzySpawner : MonoBehaviour
     private void SpawnGlizzy()
     {
         Glizzy glizzy = Instantiate(GetRandomGlizzy(), GetRandomPosition(), Quaternion.identity).GetComponent<Glizzy>();
-        glizzy.SetGravity(_gravity);
         glizzy.Player = Player;
         glizzy.GameManager = GameManager;
+        glizzy.Speed = _speed;
         Player.PowerManager.ApplyType(glizzy);
     }
 
@@ -119,6 +119,6 @@ public class GlizzySpawner : MonoBehaviour
         _spawnTime = 0f;
         _playTime = 0f;
         _spawnGap = 0.5f;
-        _gravity = 1f;
+        _speed = 5f;
     }
 }

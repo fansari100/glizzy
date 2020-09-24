@@ -19,6 +19,7 @@ public class Glizzy : MonoBehaviour
     [SerializeField] private Rigidbody2D Rigidbody;
     [SerializeField] private PowerManager.Power _power;
     [SerializeField] private int _score;
+    [SerializeField] private float _speed;
 
     /// <summary>
     /// Represents the Power gained when eating the Glizzy.
@@ -38,6 +39,12 @@ public class Glizzy : MonoBehaviour
     {
         get => _score;
         private set => _score = value;
+    }
+
+    public float Speed
+    {
+        get => _speed;
+        set => _speed = value;
     }
 
     /// <summary>
@@ -84,7 +91,15 @@ public class Glizzy : MonoBehaviour
             case Type.Frozen:
                 MoveFreeze();
                 break;
+            default:
+                MoveNormal();
+                break;
         }
+    }
+
+    private void MoveNormal()
+    {
+        MoveDistance(-GetDistance());
     }
 
     /// <summary>
@@ -101,16 +116,18 @@ public class Glizzy : MonoBehaviour
     /// </summary>
     private void MoveFreeze()
     {
-        Rigidbody.gravityScale = 0.5f;
+        Speed = 5f;
+        MoveDistance(-GetDistance() / 3f);
     }
 
-    /// <summary>
-    /// Setss the Rigidbody gravityScale of the Glizzy.
-    /// </summary>
-    /// <param name="gravity">The gravity value to set.</param>
-    public void SetGravity(float gravity)
+    private void MoveDistance(float distance)
     {
-        Rigidbody.gravityScale = gravity;
+        transform.position = new Vector3(transform.position.x, transform.position.y + distance, transform.position.z);
+    }
+
+    private float GetDistance()
+    {
+        return Speed * Time.deltaTime;
     }
 
     /// <summary>

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4608314487157522644}
   - component: {fileID: 4608314487157522647}
   - component: {fileID: 1741402091395391849}
-  - component: {fileID: -3570150782958156638}
   - component: {fileID: 625319109021826893}
   m_Layer: 0
   m_Name: Glizzy
@@ -98,30 +97,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpriteRenderer: {fileID: 4608314487157522647}
-  Rigidbody: {fileID: -3570150782958156638}
+  Rigidbody: {fileID: 0}
   _power: 0
   _score: 1
---- !u!50 &-3570150782958156638
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4608314487157522646}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 10
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
+  _speed: 5
 --- !u!70 &625319109021826893
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -135,6 +114,6 @@ CapsuleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: -0.05, y: -0.45}
+  m_Offset: {x: -0.05, y: 0.25}
   m_Size: {x: 0.4, y: 0.5}
   m_Direction: 0
