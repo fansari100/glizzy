@@ -163,7 +163,7 @@ MonoBehaviour:
   GameManager: {fileID: 341180296}
   _spawnWidth: 0.9
   _spawnGap: 0.5
-  _gravity: 1
+  _speed: 5
 --- !u!4 &183086483
 Transform:
   m_ObjectHideFlags: 0
