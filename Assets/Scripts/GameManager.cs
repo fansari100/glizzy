@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
 
 /// <summary>
 /// Manages the game's background logic.
@@ -12,6 +13,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private AudioSource AudioSource;
     [SerializeField] private Player Player;
     [SerializeField] private GlizzySpawner GlizzySpawner;
+    
+    /// <summary>
+    /// Represents the counts of each Glizzy.Type on screen.
+    /// </summary>
+    /// <value>Gets/Sets ActiveGlizzies.</value>
+    public Dictionary<Glizzy.Type, int> ActiveGlizzies{get; private set;}
 
     /// <summary>
     /// Represents the player's score.
@@ -23,8 +30,15 @@ public class GameManager : MonoBehaviour
         set => ScoreText.text = value.ToString();
     }
 
+    /// <summary>
+    /// Initializes the score and Glizzy types for ActiveGlizzies.
+    /// </summary>
     void Start()
     {
+        ActiveGlizzies = new Dictionary<Glizzy.Type, int>();
+        ActiveGlizzies[Glizzy.Type.Normal] = 0;
+        ActiveGlizzies[Glizzy.Type.Magnetic] = 0;
+        ActiveGlizzies[Glizzy.Type.Frozen] = 0;
         Score = 0;
     }
 
@@ -45,12 +59,8 @@ public class GameManager : MonoBehaviour
     public void ResetGame()
     {
         GlizzySpawner.Reset();
-        ClearGlizzies();
-        Score = 0;
-        RetryButton.SetActive(false);
-        AudioSource.Play();
+        Reset();
         Player.Reset();
-        Time.timeScale = 1f;
     }
 
     /// <summary>
@@ -58,10 +68,25 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void ClearGlizzies()
     {
-        GameObject[] glizzies = GameObject.FindGameObjectsWithTag("Glizzy");
-        foreach (GameObject glizzy in glizzies)
+        foreach (Glizzy glizzy in GameObject.FindObjectsOfType<Glizzy>())
         {
-            GameObject.Destroy(glizzy);
+            GameObject.Destroy(glizzy.gameObject);
+        }
+    }
+
+    /// <summary>
+    /// Resets the game system's status.
+    /// </summary>
+    private void Reset()
+    {
+        AudioSource.Play();
+        Score = 0;
+        ClearGlizzies();
+        RetryButton.SetActive(false);
+        Time.timeScale = 1f;
+        foreach (Glizzy.Type type in ActiveGlizzies.Keys)
+        {
+            ActiveGlizzies[type] = 0;
         }
     }
 }

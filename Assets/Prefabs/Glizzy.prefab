@@ -99,6 +99,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SpriteRenderer: {fileID: 4608314487157522647}
   Rigidbody: {fileID: -3570150782958156638}
+  _power: 0
+  _score: 1
 --- !u!50 &-3570150782958156638
 Rigidbody2D:
   serializedVersion: 4

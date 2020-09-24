@@ -5,9 +5,15 @@
 /// </summary>
 public class GlizzySpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject GlizzyPrefab;
+    [SerializeField] private GameObject[] Glizzies;
     [SerializeField] private Player Player;
-    [SerializeField] private float Border;
+    [SerializeField] private GameManager GameManager;
+    [SerializeField] private float _spawnWidth;
+    [SerializeField] private float _spawnGap;
+    [SerializeField] private float _gravity;
+
+    private float _playTime;
+    private float _spawnTime;
 
     /// <summary>
     /// The screenbound in world values.
@@ -15,28 +21,38 @@ public class GlizzySpawner : MonoBehaviour
     /// <value>Gets/Sets ScreenBounds</value>
     public static Vector3 ScreenBounds {get; set;}
 
-    private float _spawnTime = 0f;
-    private float _playTime = 0f;
-    private float _spawnGap = 0.5f;
-    private float _gravity = 1f;
-
+    /// <summary>
+    /// Initializes the screen bounds and difficulty parameters.
+    /// </summary>
     void Start()
     {
+        _playTime = 0f;
+        _spawnTime = 0f;
         ScreenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
     }
 
+    /// <summary>
+    /// Updates the difficulty and spawns a spawns a Glizzy.
+    /// </summary>
     void Update()
     {
         UpdateDifficulty();
-        if (_spawnTime >= _spawnGap)
+        if (canSpawn())
         {
-            // We don't want to spawn Glizzies while there are still frozen ones dropping.
-            if (Player.Power == Power.Freeze || GameObject.FindGameObjectsWithTag("frozen").Length == 0)
-            {
-                SpawnGlizzy();
-                _spawnTime = 0f;
-            }
+            SpawnGlizzy();
+            _spawnTime = 0f;
         }
+    }
+
+    /// <summary>
+    /// Checks if a Glizzy can be spawned.
+    /// </summary>
+    /// <returns>True if can spawn a Glizzy. False if cannot.</returns>
+    private bool canSpawn()
+    {
+        return (_spawnTime >= _spawnGap) &&
+        // We don't want to spawn Glizzies while there are still frozen ones dropping.
+        (Player.PowerManager.ActivePower == PowerManager.Power.Freeze || GameManager.ActiveGlizzies[Glizzy.Type.Frozen] == 0);
     }
 
     /// <summary>
@@ -55,40 +71,34 @@ public class GlizzySpawner : MonoBehaviour
     /// </summary>
     private void SpawnGlizzy()
     {
-        string name = "";
-        Color color = Color.white;
-        
-        int rand = Random.Range(0, 1000);
+        Glizzy glizzy = Instantiate(GetRandomGlizzy(), GetRandomPosition(), Quaternion.identity).GetComponent<Glizzy>();
+        glizzy.SetGravity(_gravity);
+        glizzy.Player = Player;
+        glizzy.GameManager = GameManager;
+        Player.PowerManager.ApplyType(glizzy);
+    }
+
+    /// <summary>
+    /// Gets a random glizzy from the pool of Glizzies.
+    /// </summary>
+    /// <returns>A Glizzy.</returns>
+    private GameObject GetRandomGlizzy()
+    {
+        int index = 0;
+        int rand = Random.Range(0, 100);
         switch (rand)
         {
-            case int n when (rand >= 900):
-                name = "golden";
-                color = Color.yellow;
+            case int n when (rand >= 90):
+                index = Random.Range(2, 4);
                 break;
-            case int n when (rand >= 850):
-                name = "poison";
-                color = Color.black;
+            case int n when (rand >= 96):
+                index = Random.Range(4, 6);
                 break;
-            case int n when (rand >= 800):
-                name = "magnet";
-                color = Color.green;
-                break;
-            case int n when (rand >= 750):
-                name = "freeze";
-                color = Color.blue;
-                break;
-            default:
-                name = "glizzy";
-                color = Color.white;
+            case int n when (rand >= 80):
+                index = 1;
                 break;
         }
-
-        GameObject instantiated = Instantiate(GlizzyPrefab, GetRandomPosition(), GlizzyPrefab.transform.rotation);
-        Glizzy glizzy = instantiated.GetComponent<Glizzy>();
-        glizzy.SetGravity(_gravity);
-        glizzy.SetColor(color);
-        glizzy.Player = Player;
-        glizzy.name = Player.Power == Power.Magnet ? "glizzy" : name;
+        return Glizzies[index];
     }
 
     /// <summary>
@@ -97,7 +107,7 @@ public class GlizzySpawner : MonoBehaviour
     /// <returns>A Vector3 containing a point on the top of the screen.</returns>
     private Vector3 GetRandomPosition()
     {
-        float x = Random.Range(-(ScreenBounds.x * Border), ScreenBounds.x * Border);
+        float x = Random.Range(-(ScreenBounds.x * _spawnWidth), ScreenBounds.x * _spawnWidth);
         return new Vector3(x, ScreenBounds.y, transform.position.z);
     }
 
