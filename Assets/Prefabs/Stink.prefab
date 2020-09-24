@@ -25,7 +25,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1741402091395391849, guid: f08ada44067274d1b93341d46e33e753, type: 3}
       propertyPath: _power
-      value: 3
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1741402091395391849, guid: f08ada44067274d1b93341d46e33e753, type: 3}
+      propertyPath: _hungerValue
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 4608314487157522644, guid: f08ada44067274d1b93341d46e33e753, type: 3}
       propertyPath: m_LocalPosition.x

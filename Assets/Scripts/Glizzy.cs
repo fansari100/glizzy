@@ -20,6 +20,7 @@ public class Glizzy : MonoBehaviour
     [SerializeField] private PowerManager.Power _power;
     [SerializeField] private int _score;
     [SerializeField] private float _speed;
+    [SerializeField] private float _hungerValue;
 
     /// <summary>
     /// Represents the Power gained when eating the Glizzy.
@@ -32,7 +33,7 @@ public class Glizzy : MonoBehaviour
     }
 
     /// <summary>
-    /// Represents the score value of the Glizzy.
+    /// Represents the Glizzy's score value.
     /// </summary>
     /// <value>Gets/Sets _score.</value>
     public int Score
@@ -41,10 +42,24 @@ public class Glizzy : MonoBehaviour
         private set => _score = value;
     }
 
+    /// <summary>
+    /// Represents the Glizzy's falling speed.
+    /// </summary>
+    /// <value>Gets/Sets _speed.</value>
     public float Speed
     {
         get => _speed;
         set => _speed = value;
+    }
+
+    /// <summary>
+    /// Represents the Glizzy's hunger value.
+    /// </summary>
+    /// <value>Gets/Sets _hungerValue.</value>
+    public float HungerValue
+    {
+        get => _hungerValue;
+        set => _hungerValue = value;
     }
 
     /// <summary>
@@ -97,6 +112,9 @@ public class Glizzy : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Moves the Glizzy based on the Normal power.
+    /// </summary>
     private void MoveNormal()
     {
         MoveDistance(-GetDistance());
@@ -120,11 +138,19 @@ public class Glizzy : MonoBehaviour
         MoveDistance(-GetDistance() / 3f);
     }
 
+    /// <summary>
+    /// Moves the Glizzy based on the input distance.
+    /// </summary>
+    /// <param name="distance">The distance to move the Glizzy.</param>
     private void MoveDistance(float distance)
     {
         transform.position = new Vector3(transform.position.x, transform.position.y + distance, transform.position.z);
     }
 
+    /// <summary>
+    /// Gets the distance to move the Glizzy.
+    /// </summary>
+    /// <returns>A float representing Speed * time.</returns>
     private float GetDistance()
     {
         return Speed * Time.deltaTime;
@@ -156,10 +182,11 @@ public class Glizzy : MonoBehaviour
     {
         Status = type;
         GameManager.ActiveGlizzies[Status]++;
-        // Disable the Glizzy's power if it is magnetized.
+        // Disable the Glizzy's effects if it is magnetized.
         if (Status == Glizzy.Type.Magnetic)
         {
             Power = PowerManager.Power.Normal;
+            HungerValue = 100f;
         }
     }
 }

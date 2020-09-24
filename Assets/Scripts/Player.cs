@@ -21,10 +21,17 @@ public class Player : MonoBehaviour
     /// <value>Gets/Sets IsActive.</value>
     public bool IsActive {get; set;}
 
+    public HungerManager HungerManager
+    {
+        get => _hungerManager;
+        private set => _hungerManager = value;
+    }
+
     [SerializeField] private float Speed;
     [SerializeField] private Rigidbody2D RigidBody;
     [SerializeField] private GameManager GameManager;
     [SerializeField] private PowerManager _powerManager;
+    [SerializeField] private HungerManager _hungerManager;
 
     /// <summary>
     /// Sets the Player as active.
@@ -98,6 +105,7 @@ public class Player : MonoBehaviour
     /// <param name="glizzy">The Glizzy eaten.</param>
     private void EatGlizzy(Glizzy glizzy)
     {
+        HungerManager.Hunger += glizzy.HungerValue;
         GameManager.Score += glizzy.Score;
         if (glizzy.Power != PowerManager.Power.Normal)
         {
@@ -113,6 +121,7 @@ public class Player : MonoBehaviour
     public void Reset()
     {
         PowerManager.Reset();
+        HungerManager.Reset();
         IsActive = true;
     }
 }
