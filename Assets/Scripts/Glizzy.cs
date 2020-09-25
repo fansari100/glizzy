@@ -89,6 +89,7 @@ public class Glizzy : MonoBehaviour
         if (transform.position.y < -GlizzySpawner.ScreenBounds.y)
         {
             GameManager.ActiveGlizzies[Status]--;
+            Player.HungerManager.Hunger -= Mathf.Max(0f, HungerValue);
             Destroy(gameObject);
         }
     }

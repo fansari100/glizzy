@@ -101,7 +101,7 @@ MonoBehaviour:
   _power: 0
   _score: 1
   _speed: 5
-  _hungerValue: 100
+  _hungerValue: 50
 --- !u!70 &625319109021826893
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     void Start()
     {
+        Application.targetFrameRate = 30;
         InitializeActiveGlizzies();
         Score = 0;
     }
