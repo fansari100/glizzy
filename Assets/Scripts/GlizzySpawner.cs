@@ -63,7 +63,7 @@ public class GlizzySpawner : MonoBehaviour
         _playTime += Time.deltaTime;
         _spawnTime += Time.deltaTime;
         _spawnGap = 0.5f - (_playTime / 300f);
-        _speed = 5f + _playTime * 1.001f;
+        _speed = Mathf.Min(15f, 5f + _playTime * 1.001f);
     }
 
     /// <summary>
