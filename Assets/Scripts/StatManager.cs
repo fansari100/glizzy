@@ -25,6 +25,12 @@ public class StatManager : MonoBehaviour
         set => PlayerPrefs.SetInt("best", value);
     }
 
+    public static string CurrentGobbler
+    {
+        get => PlayerPrefs.GetString("currentGobbler", "Chad");
+        set => PlayerPrefs.SetString("currentGobbler", value);
+    }
+
     /// <summary>
     /// Updates the stats based on the score at the end of the round.
     /// </summary>
