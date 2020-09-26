@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private Text ScoreText;
     [SerializeField] private GameObject RetryButton;
-    [SerializeField] private AudioSource AudioSource;
+    //[SerializeField] private AudioSource AudioSource;
     [SerializeField] private Player Player;
     [SerializeField] private GlizzySpawner GlizzySpawner;
     
@@ -41,6 +41,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     void Start()
     {
+        Time.timeScale = 1f;
+        SceneLoader.SetActive(gameObject.scene);
         IsEnded = false;
         Application.targetFrameRate = 30;
         InitializeActiveGlizzies();
@@ -68,7 +70,7 @@ public class GameManager : MonoBehaviour
         Player.IsActive = false;
         Time.timeScale = 0f;
         RetryButton.SetActive(true);
-        AudioSource.Stop();
+        //AudioSource.Stop();
     }
 
     /// <summary>
@@ -97,7 +99,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Reset()
     {
-        AudioSource.Play();
+        //AudioSource.Play();
         Score = 0;
         ClearGlizzies();
         RetryButton.SetActive(false);

@@ -29,9 +29,19 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float Speed;
     [SerializeField] private Rigidbody2D RigidBody;
+    [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private GameManager GameManager;
     [SerializeField] private PowerManager _powerManager;
     [SerializeField] private HungerManager _hungerManager;
+    [SerializeField] private Gobbler[] Gobblers;
+
+    /// <summary>
+    /// Sets the Player's sprite to the current Gobbler.
+    /// </summary>
+    void Start()
+    {
+        SetGobbler();
+    }
 
     /// <summary>
     /// Handles movement input.
@@ -114,5 +124,20 @@ public class Player : MonoBehaviour
     {
         PowerManager.Reset();
         HungerManager.Reset();
+    }
+
+    /// <summary>
+    /// Sets the Player's sprite to the current Gobbler.
+    /// </summary>
+    private void SetGobbler()
+    {
+        foreach (Gobbler gobbler in Gobblers)
+        {
+            if (gobbler.Name == StatManager.CurrentGobbler)
+            {
+                SpriteRenderer.sprite = gobbler.Image;
+                break;
+            }
+        }
     }
 }

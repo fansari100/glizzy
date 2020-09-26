@@ -1,6 +1,9 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Manages the shop's logic and UI.
+/// </summary>
 public class ShopManager : MonoBehaviour
 {
     [SerializeField] private Gobbler[] Gobblers;
@@ -20,6 +23,7 @@ public class ShopManager : MonoBehaviour
     /// </summary>
     void Start()
     {
+        SceneLoader.SetActive(gameObject.scene);
         AddListeners();
         InitializeGobbler();
         UpdateInterface();
