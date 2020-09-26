@@ -25,6 +25,10 @@ public class StatManager : MonoBehaviour
         set => PlayerPrefs.SetInt("best", value);
     }
 
+    /// <summary>
+    /// Represents the name of the player's current Gobbler.
+    /// </summary>
+    /// <value>Gets/Sets the value of key "currentGobbler.</value>
     public static string CurrentGobbler
     {
         get => PlayerPrefs.GetString("currentGobbler", "Chad");
