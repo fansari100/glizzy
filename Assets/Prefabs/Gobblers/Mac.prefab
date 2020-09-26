@@ -19,6 +19,10 @@ PrefabInstance:
       propertyPath: _name
       value: Mac
       objectReference: {fileID: 0}
+    - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
+      propertyPath: _price
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 5270504655040672083, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

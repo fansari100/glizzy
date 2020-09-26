@@ -17,34 +17,37 @@ public class ShopManager : MonoBehaviour
 
     void Start()
     {
+        StatManager.Glizzies = 1000;
         AddListeners();
         InitializeGobbler();
-        UpdateGobbler();
+        UpdateInterface();
     }
 
     private void AddListeners()
     {
         LeftButton.onClick.AddListener(() => NextGobbler(1));
         RightButton.onClick.AddListener(() => NextGobbler(1));
+        GobblerButton.onClick.AddListener(() => {ChooseGobbler(); UpdateInterface();});
     }
 
-    private void InitializeGobbler()
+    private void ChooseGobbler()
     {
-        string currentGobbler = StatManager.CurrentGobbler;
-        for (int i = 0; i < Gobblers.Length; i++)
+        switch (GobblerPrice.text)
         {
-            Gobbler gobbler = Gobblers[i];
-            if (gobbler.Name == currentGobbler) {
-                _currentIndex = i;
+            case "Select":
+                SaveGobbler();
                 break;
-            }
+            default:
+                StatManager.Glizzies -= Gobblers[_currentIndex].Price;
+                Gobblers[_currentIndex].Price = 0;
+                SaveGobbler();
+                break;
         }
     }
 
-    private void NextGobbler(int increment)
+    private void SaveGobbler()
     {
-        _currentIndex = Mathf.Abs(_currentIndex + increment) % Gobblers.Length;
-        UpdateGobbler();
+        StatManager.CurrentGobbler = Gobblers[_currentIndex].Name;
     }
 
     private void UpdateGobbler()
@@ -68,8 +71,33 @@ public class ShopManager : MonoBehaviour
         GobblerButton.gameObject.SetActive(isButtonEnabled);
     }
 
+    private void NextGobbler(int increment)
+    {
+        _currentIndex = Mathf.Abs(_currentIndex + increment) % Gobblers.Length;
+        UpdateGobbler();
+    }
+
     private void UpdateGlizzies()
     {
         Glizzies.text = StatManager.Glizzies.ToString();
+    }
+
+    private void InitializeGobbler()
+    {
+        string currentGobbler = StatManager.CurrentGobbler;
+        for (int i = 0; i < Gobblers.Length; i++)
+        {
+            Gobbler gobbler = Gobblers[i];
+            if (gobbler.Name == currentGobbler) {
+                _currentIndex = i;
+                break;
+            }
+        }
+    }
+
+    private void UpdateInterface()
+    {
+        UpdateGobbler();
+        UpdateGlizzies();
     }
 }

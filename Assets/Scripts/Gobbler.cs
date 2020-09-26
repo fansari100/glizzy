@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
 
 public class Gobbler : MonoBehaviour
 {
@@ -14,7 +13,8 @@ public class Gobbler : MonoBehaviour
 
     public int Price
     {
-        get => _price;
+        get => PlayerPrefs.GetInt(_name, _price);
+        set => PlayerPrefs.SetInt(_name, value);
     }
 
     public Sprite Image
