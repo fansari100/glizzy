@@ -53,7 +53,7 @@ public class HungerManager : MonoBehaviour
         }
 
         Hunger -= DrainRate;
-        if (Hunger <= 0f)
+        if (Hunger <= 0f && !GameManager.IsEnded)
         {
             GameManager.EndGame();
         }

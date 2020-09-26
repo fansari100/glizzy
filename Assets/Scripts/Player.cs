@@ -34,19 +34,11 @@ public class Player : MonoBehaviour
     [SerializeField] private HungerManager _hungerManager;
 
     /// <summary>
-    /// Sets the Player as active.
-    /// </summary>
-    void Start()
-    {
-        IsActive = true;
-    }
-
-    /// <summary>
     /// Handles movement input.
     /// </summary>
     void Update()
     {
-        if (IsActive)
+        if (!GameManager.IsEnded)
         {
             MouseMove();
             //TiltMove();
@@ -122,6 +114,5 @@ public class Player : MonoBehaviour
     {
         PowerManager.Reset();
         HungerManager.Reset();
-        IsActive = true;
     }
 }

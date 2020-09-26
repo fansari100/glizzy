@@ -31,10 +31,17 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Represents whether the game has ended.
+    /// </summary>
+    /// <value>Gets/Sets IsEnded.</value>
+    public bool IsEnded {get; private set;}
+
+    /// <summary>
     /// Initializes the score and Glizzy types for ActiveGlizzies.
     /// </summary>
     void Start()
     {
+        IsEnded = false;
         Application.targetFrameRate = 30;
         InitializeActiveGlizzies();
         Score = 0;
@@ -56,6 +63,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void EndGame()
     {
+        IsEnded = true;
+        StatManager.SaveRound(Score);
         Player.IsActive = false;
         Time.timeScale = 0f;
         RetryButton.SetActive(true);
@@ -93,6 +102,7 @@ public class GameManager : MonoBehaviour
         ClearGlizzies();
         RetryButton.SetActive(false);
         InitializeActiveGlizzies();
+        IsEnded = false;
         Time.timeScale = 1f;
     }
 }
