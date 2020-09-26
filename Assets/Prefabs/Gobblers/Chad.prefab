@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _name: Chad
-  _price: 100
+  _price: 0
   _image: {fileID: 21300000, guid: caef953a7469d42cfb6baff89f1db1bf, type: 3}
