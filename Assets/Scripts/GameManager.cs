@@ -10,7 +10,7 @@ public class GameManager : MonoBehaviour
 {
     [SerializeField] private Text ScoreText;
     [SerializeField] private GameObject RetryButton;
-    //[SerializeField] private AudioSource AudioSource;
+    [SerializeField] private Text BestScoreText;
     [SerializeField] private Player Player;
     [SerializeField] private GlizzySpawner GlizzySpawner;
     
@@ -67,10 +67,10 @@ public class GameManager : MonoBehaviour
     {
         IsEnded = true;
         StatManager.SaveRound(Score);
+        BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
         Player.IsActive = false;
         Time.timeScale = 0f;
         RetryButton.SetActive(true);
-        //AudioSource.Stop();
     }
 
     /// <summary>
