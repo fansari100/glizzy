@@ -1146,6 +1146,7 @@ MonoBehaviour:
   - {fileID: 3868601173553691991, guid: ca906cf98773d4cfbb463cdd33da2158, type: 3}
   - {fileID: 2383849415155013061, guid: b399bbd9a24e1413d9e45aa1adb24fdb, type: 3}
   - {fileID: 1995237825127065418, guid: f9badc76b979d47b4986514333ad19d5, type: 3}
+  - {fileID: 4983792641908285312, guid: 8b5a5b53e714849dabc302e8af299a8b, type: 3}
 --- !u!70 &1592524662
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
