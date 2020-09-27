@@ -7,6 +7,14 @@ using UnityEngine.SceneManagement;
 public class SceneLoader : MonoBehaviour
 {
     /// <summary>
+    /// Loads the MainMenu scene on startup.
+    /// </summary>
+    void Start()
+    {
+        SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
+    }
+
+    /// <summary>
     /// Switches to a new scene.
     /// </summary>
     /// <param name="sceneName">The name of the scene to switch to.</param>

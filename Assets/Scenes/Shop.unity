@@ -790,7 +790,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 851066882}
-  - component: {fileID: 851066881}
   - component: {fileID: 851066880}
   m_Layer: 0
   m_Name: ShopManager
@@ -816,6 +815,7 @@ MonoBehaviour:
   - {fileID: 3868601173553691991, guid: ca906cf98773d4cfbb463cdd33da2158, type: 3}
   - {fileID: 2383849415155013061, guid: b399bbd9a24e1413d9e45aa1adb24fdb, type: 3}
   - {fileID: 1995237825127065418, guid: f9badc76b979d47b4986514333ad19d5, type: 3}
+  - {fileID: 4983792641908285312, guid: 8b5a5b53e714849dabc302e8af299a8b, type: 3}
   GobblerName: {fileID: 219050663}
   GobblerImage: {fileID: 1015798259}
   GobblerButton: {fileID: 586605447}
@@ -823,26 +823,6 @@ MonoBehaviour:
   Glizzies: {fileID: 2120461910}
   LeftButton: {fileID: 1288552020}
   RightButton: {fileID: 1779953537}
---- !u!114 &851066881
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 851066879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e887ce955270f4e3190954224872c81c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Gobblers: []
-  GobblerName: {fileID: 0}
-  GobblerImage: {fileID: 0}
-  GobblerButton: {fileID: 0}
-  GobblerPrice: {fileID: 0}
-  Glizzies: {fileID: 0}
-  LeftButton: {fileID: 0}
-  RightButton: {fileID: 0}
 --- !u!4 &851066882
 Transform:
   m_ObjectHideFlags: 0
