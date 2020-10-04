@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Text BestScoreText;
     [SerializeField] private Player Player;
     [SerializeField] private GlizzySpawner GlizzySpawner;
+    [SerializeField] private GameObject PauseScreen;
+    [SerializeField] private Button PauseButton;
     
     /// <summary>
     /// Represents the counts of each Glizzy.Type on screen.
@@ -34,7 +36,7 @@ public class GameManager : MonoBehaviour
     /// Represents whether the game has ended.
     /// </summary>
     /// <value>Gets/Sets IsEnded.</value>
-    public bool IsEnded {get; private set;}
+    public bool IsActive {get; private set;}
 
     /// <summary>
     /// Initializes the score and Glizzy types for ActiveGlizzies.
@@ -43,7 +45,7 @@ public class GameManager : MonoBehaviour
     {
         Time.timeScale = 1f;
         SceneLoader.SetActive(gameObject.scene);
-        IsEnded = false;
+        IsActive = true;
         Application.targetFrameRate = 30;
         InitializeActiveGlizzies();
         Score = 0;
@@ -65,11 +67,9 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void EndGame()
     {
-        IsEnded = true;
+        SetInactive();
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
-        Player.IsActive = false;
-        Time.timeScale = 0f;
         RetryButton.SetActive(true);
     }
 
@@ -95,6 +95,44 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Sets the state of the game to be inactive.
+    /// </summary>
+    private void SetInactive()
+    {
+        IsActive = false;
+        Time.timeScale = 0f;
+    }
+
+    /// <summary>
+    /// Sets the state of the game to be active;
+    /// </summary>
+    private void SetActive()
+    {
+        IsActive = true;
+        Time.timeScale = 1f;
+    }
+
+    /// <summary>
+    /// Pauses the game.
+    /// </summary>
+    public void PauseGame()
+    {
+        SetInactive();
+        PauseButton.enabled = false;
+        PauseScreen.SetActive(true);
+    }
+
+    /// <summary>
+    /// Unpauses the game.
+    /// </summary>
+    public void UnpauseGame()
+    {
+        PauseButton.enabled = true;
+        PauseScreen.SetActive(false);
+        SetActive();
+    }
+
+    /// <summary>
     /// Resets the game system's status.
     /// </summary>
     private void Reset()
@@ -104,7 +142,6 @@ public class GameManager : MonoBehaviour
         ClearGlizzies();
         RetryButton.SetActive(false);
         InitializeActiveGlizzies();
-        IsEnded = false;
-        Time.timeScale = 1f;
+        SetActive();
     }
 }
