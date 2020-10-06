@@ -15,12 +15,6 @@ public class Player : MonoBehaviour
         private set => _powerManager = value;
     }
 
-    /// <summary>
-    /// Represents whether the Player can move.
-    /// </summary>
-    /// <value>Gets/Sets IsActive.</value>
-    public bool IsActive {get; set;}
-
     public HungerManager HungerManager
     {
         get => _hungerManager;
@@ -48,7 +42,7 @@ public class Player : MonoBehaviour
     /// </summary>
     void Update()
     {
-        if (!GameManager.IsEnded)
+        if (GameManager.IsActive)
         {
             MouseMove();
             //TiltMove();
