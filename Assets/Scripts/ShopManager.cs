@@ -46,7 +46,7 @@ public class ShopManager : MonoBehaviour
     {
         switch (GobblerPrice.text)
         {
-            case "Select":
+            case "Choose":
                 SaveGobbler();
                 break;
             default:
@@ -82,7 +82,7 @@ public class ShopManager : MonoBehaviour
         }
         else if (gobbler.Price == 0)
         {
-            gobblerPrice = "Select";
+            gobblerPrice = "Choose";
         }
         // Hide button if Gobbler is current.
         bool isButtonActive = gobblerPrice == "" ? false : true;
