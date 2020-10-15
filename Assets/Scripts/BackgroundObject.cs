@@ -1,9 +1,8 @@
 ﻿using UnityEngine;
-using UnityEngine.U2D;
 
-public class BackgroundPlanet : MonoBehaviour
+public class BackgroundObject : MonoBehaviour
 {
-    private const float PlanetSpeed = 0.5f;
+    private const float ObjectSpeed = 0.5f;
     private const float HalfSpriteSize = 256f;
 
     [SerializeField] private SpriteRenderer _spriteRenderer;
@@ -15,18 +14,18 @@ public class BackgroundPlanet : MonoBehaviour
 
     void Start()
     {
-        ConfigurePlanet();
+        ConfigureObject();
     }
 
     void Update()
     {
-        Move(PlanetSpeed);
+        Move(ObjectSpeed);
     }
 
     /// <summary>
-    /// Configures a random sprite, position, and direction for the planet.
+    /// Configures a random sprite, position, and direction for the Object.
     /// </summary>
-    private void ConfigurePlanet()
+    private void ConfigureObject()
     {
         _currentSprite = GetRandomSprite();
         _spriteRenderer.sprite = _sprites[_currentSprite];
@@ -62,7 +61,7 @@ public class BackgroundPlanet : MonoBehaviour
     /// <returns>A position vector offset by the current sprite's size.</returns>
     private Vector3 GetRandomPosition()
     {
-        // Whether the planet spawns from a vetical axis
+        // Whether the Object spawns from a vetical axis
         bool isVertical = Random.value > 0.5f ? true : false;
         float x;
         float y;
@@ -84,7 +83,7 @@ public class BackgroundPlanet : MonoBehaviour
     }
 
     /// <summary>
-    /// Moves the current planet based on the direction vector.
+    /// Moves the current Object based on the direction vector.
     /// </summary>
     /// <param name="speed">The speed to move at.</param>
     private void Move(float speed)
@@ -92,13 +91,13 @@ public class BackgroundPlanet : MonoBehaviour
         transform.position += new Vector3(speed * Time.deltaTime * _direction.x, speed * Time.deltaTime * _direction.y, 0f);
         if (IsOutOfBounds())
         {
-            ConfigurePlanet();
+            ConfigureObject();
         }
     }
 
     /// <summary>
-    /// Checks if the planet is out of bounds.
-    /// The planet is out of bounds if its sprite is past the horizontal or verticla screen bounds.
+    /// Checks if the Object is out of bounds.
+    /// The Object is out of bounds if its sprite is past the horizontal or verticla screen bounds.
     /// </summary>
     /// <returns>True if out of bounds. False if not out of bounds.</returns>
     private bool IsOutOfBounds()

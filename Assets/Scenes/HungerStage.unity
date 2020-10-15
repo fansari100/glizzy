@@ -481,7 +481,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.38039216, g: 0.09019608, b: 0.09019608, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -489,7 +489,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: eba0273f23cf348c59826353f7d3c3d4, type: 3}
     m_FontSize: 128
     m_FontStyle: 0
     m_BestFit: 0
@@ -615,6 +615,7 @@ GameObject:
   - component: {fileID: 615440378}
   - component: {fileID: 615440380}
   - component: {fileID: 615440379}
+  - component: {fileID: 615440381}
   m_Layer: 5
   m_Name: GameOver
   m_TagString: Untagged
@@ -682,6 +683,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 615440377}
   m_CullTransparentMesh: 0
+--- !u!114 &615440381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 615440377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1deb9e4f59f30479086a512ee7420697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  FallSpeed: 160
+  fallingObjects:
+  - {fileID: 615440377}
 --- !u!1 &740367670
 GameObject:
   m_ObjectHideFlags: 0
@@ -1196,6 +1212,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1deb9e4f59f30479086a512ee7420697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  FallSpeed: 160
   fallingObjects:
   - {fileID: 391686491}
 --- !u!1 &1058926539
