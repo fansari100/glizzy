@@ -47,6 +47,7 @@ public class MenuUI : MonoBehaviour
             if (transforms[i].anchoredPosition == destinations[i] && hasTransitioned)
             {
                 SceneLoader.SwitchScene(sceneName);
+                break;
             }
         }
     }
