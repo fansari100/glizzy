@@ -46,7 +46,6 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneLoader.SetActive(gameObject.scene);
         IsActive = true;
-        Application.targetFrameRate = 30;
         InitializeActiveGlizzies();
         Score = 0;
     }

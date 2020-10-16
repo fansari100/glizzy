@@ -11,6 +11,7 @@ public class SceneLoader : MonoBehaviour
     /// </summary>
     void Start()
     {
+        Application.targetFrameRate = 30;
         SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
     }
 
@@ -18,8 +19,9 @@ public class SceneLoader : MonoBehaviour
     /// Switches to a new scene.
     /// </summary>
     /// <param name="sceneName">The name of the scene to switch to.</param>
-    public void SwitchScene(string sceneName)
+    public static void SwitchScene(string sceneName)
     {
+        Time.timeScale = 1f;
         SceneManager.UnloadSceneAsync(SceneManager.GetSceneAt(SceneManager.sceneCount - 1));
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
     }
