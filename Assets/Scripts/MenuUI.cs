@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using System.Collections;
 
 public class MenuUI : MonoBehaviour
 {
@@ -24,7 +23,7 @@ public class MenuUI : MonoBehaviour
             transforms[i] = fallingObjects[i].GetComponent<RectTransform>();
             Vector2 dest = transforms[i].anchoredPosition3D;
             destinations[i] = dest;
-            transforms[i].anchoredPosition = new Vector2(dest.x, dest.y + 1920f);
+            transforms[i].anchoredPosition = new Vector2(dest.x, dest.y + Screen.height);
         }
     }
 
@@ -51,7 +50,7 @@ public class MenuUI : MonoBehaviour
     {
         for (int i = 0; i < destinations.Length; i++)
         {
-            destinations[i] = new Vector2(destinations[i].x, -1920f);
+            destinations[i] = new Vector2(destinations[i].x, -Screen.height);
         }
     }
 }
