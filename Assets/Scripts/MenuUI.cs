@@ -10,7 +10,12 @@ public class MenuUI : MonoBehaviour
     bool hasTransitioned = false;
     string sceneName = "";
 
-    void Start()
+    void OnEnable()
+    {
+        Configure();
+    }
+
+    void Configure()
     {
         destinations = new Vector2[fallingObjects.Length];
         transforms = new RectTransform[fallingObjects.Length];
@@ -39,6 +44,11 @@ public class MenuUI : MonoBehaviour
     {
         hasTransitioned = true;
         this.sceneName = sceneName;
+        Fall();
+    }
+
+    public void Fall()
+    {
         for (int i = 0; i < destinations.Length; i++)
         {
             destinations[i] = new Vector2(destinations[i].x, -1920f);

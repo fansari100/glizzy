@@ -21,6 +21,7 @@ public class SceneLoader : MonoBehaviour
     /// <param name="sceneName">The name of the scene to switch to.</param>
     public static void SwitchScene(string sceneName)
     {
+        Time.timeScale = 1f;
         SceneManager.UnloadSceneAsync(SceneManager.GetSceneAt(SceneManager.sceneCount - 1));
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
     }
