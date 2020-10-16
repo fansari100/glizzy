@@ -44,6 +44,14 @@ public class Player : MonoBehaviour
     {
         if (GameManager.IsActive)
         {
+            if (_powerManager.ActivePower == PowerManager.Power.Stink)
+            {
+                Shrink();
+            }
+            else
+            {
+                Grow();
+            }
             MouseMove();
             //TiltMove();
             //DragMove();
@@ -133,5 +141,18 @@ public class Player : MonoBehaviour
                 break;
             }
         }
+    }
+
+    /// <summary>
+    /// Shrinks the player's size.
+    /// </summary>
+    private void Shrink()
+    {
+        transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+    }
+
+    private void Grow()
+    {
+        transform.localScale = Vector3.one;
     }
 }
