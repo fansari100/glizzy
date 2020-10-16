@@ -1,5 +1,8 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// Controls the movement of a floating background object.
+/// </summary>
 public class BackgroundObject : MonoBehaviour
 {
     private const float ObjectSpeed = 0.5f;
@@ -12,11 +15,17 @@ public class BackgroundObject : MonoBehaviour
     private float _spriteWidthOffset;
     private float _spriteHeightOffset;
 
+    /// <summary>
+    /// Configures the initial location and sprite.
+    /// </summary>
     void Start()
     {
         ConfigureObject();
     }
 
+    /// <summary>
+    /// Moves the object.
+    /// </summary>
     void Update()
     {
         Move(ObjectSpeed);

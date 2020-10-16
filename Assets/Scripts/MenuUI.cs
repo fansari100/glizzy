@@ -1,19 +1,28 @@
 ﻿using UnityEngine;
 
+/// <summary>
+/// Controls menu animations
+/// </summary>
 public class MenuUI : MonoBehaviour
 {
     [SerializeField] private float FallSpeed = 160f;
-    [SerializeField] GameObject[] fallingObjects;
-    Vector2[] destinations;
-    RectTransform[] transforms;
-    bool hasTransitioned = false;
-    string sceneName = "";
+    [SerializeField] private GameObject[] fallingObjects;
+    private Vector2[] destinations;
+    private RectTransform[] transforms;
+    private bool hasTransitioned = false;
+    private string sceneName = "";
 
+    /// <summary>
+    /// Configures the transition destinations of the menu objects.
+    /// </summary>
     void OnEnable()
     {
         Configure();
     }
 
+    /// <summary>
+    /// Sets the transition destinations of the menu objects.
+    /// </summary>
     void Configure()
     {
         destinations = new Vector2[fallingObjects.Length];
@@ -27,6 +36,9 @@ public class MenuUI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Moves the menu objects to their destinations.
+    /// </summary>
     void Update()
     {
         for (int i = 0; i < fallingObjects.Length; i++)
@@ -39,6 +51,10 @@ public class MenuUI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Begins the transition animation for scene switching.
+    /// </summary>
+    /// <param name="sceneName"></param>
     public void Transition(string sceneName)
     {
         hasTransitioned = true;
@@ -46,6 +62,9 @@ public class MenuUI : MonoBehaviour
         Fall();
     }
 
+    /// <summary>
+    /// Sets the menu objects' destinations to fall off the screen.
+    /// </summary>
     public void Fall()
     {
         for (int i = 0; i < destinations.Length; i++)
