@@ -52,7 +52,20 @@ public class Player : MonoBehaviour
             {
                 Grow();
             }
-            MouseMove();
+            #if UNITY_IOS || UNITY_ANDROID
+                //TiltMove();
+                DragMove();
+            #else
+                MouseMove();
+            #endif
+            if (transform.position.x < -CameraController.ScreenBounds.x)
+            {
+                transform.position = new Vector3(-CameraController.ScreenBounds.x, transform.position.y, transform.position.z);
+            }
+            else if (transform.position.x > CameraController.ScreenBounds.x)
+            {
+                transform.position = new Vector3(CameraController.ScreenBounds.x, transform.position.y, transform.position.z);
+            }
             //TiltMove();
             //DragMove();
         }
@@ -73,7 +86,7 @@ public class Player : MonoBehaviour
     private void TiltMove()
     {
         Vector3 direction = new Vector3 (Input.acceleration.x, 0.0f, 0.0f);
-        RigidBody.velocity = direction.normalized * Speed;
+        RigidBody.velocity = direction.normalized * Speed * 0.7f;
     }
 
     /// <summary>
@@ -97,7 +110,7 @@ public class Player : MonoBehaviour
             {
                 Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
                 touchedPos.y = transform.position.y;
-                transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed);
+                transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed * 1.5f);
 
             }
         }
