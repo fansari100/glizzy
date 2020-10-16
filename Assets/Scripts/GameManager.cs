@@ -67,6 +67,7 @@ public class GameManager : MonoBehaviour
     public void EndGame()
     {
         SetInactive();
+        PauseButton.enabled = false;
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
         RetryButton.SetActive(true);
