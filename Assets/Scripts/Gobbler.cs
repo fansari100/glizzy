@@ -4,7 +4,9 @@ public class Gobbler : MonoBehaviour
 {
     [SerializeField] private string _name;
     [SerializeField] private int _price;
-    [SerializeField] private Sprite _image;
+    [SerializeField] private Sprite _face;
+    [SerializeField] private Sprite _eye;
+    [SerializeField] private Sprite _mouth;
     
     public string Name
     {
@@ -17,8 +19,18 @@ public class Gobbler : MonoBehaviour
         set => PlayerPrefs.SetInt(_name, value);
     }
 
-    public Sprite Image
+    public Sprite Face
     {
-        get => _image;
+        get => _face;
+    }
+
+    public Sprite Eye
+    {
+        get => _eye;
+    }
+
+    public Sprite Mouth
+    {
+        get => _mouth;
     }
 }

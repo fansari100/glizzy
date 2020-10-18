@@ -23,7 +23,9 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float Speed;
     [SerializeField] private Rigidbody2D RigidBody;
-    [SerializeField] private SpriteRenderer SpriteRenderer;
+    [SerializeField] private SpriteRenderer FaceRenderer;
+    [SerializeField] private SpriteRenderer EyeRenderer;
+    [SerializeField] private SpriteRenderer MouthRenderer;
     [SerializeField] private GameManager GameManager;
     [SerializeField] private PowerManager _powerManager;
     [SerializeField] private HungerManager _hungerManager;
@@ -150,7 +152,9 @@ public class Player : MonoBehaviour
         {
             if (gobbler.Name == StatManager.CurrentGobbler)
             {
-                SpriteRenderer.sprite = gobbler.Image;
+                FaceRenderer.sprite = gobbler.Face;
+                EyeRenderer.sprite = gobbler.Eye;
+                MouthRenderer.sprite = gobbler.Mouth;
                 break;
             }
         }
