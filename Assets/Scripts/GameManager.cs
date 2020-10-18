@@ -67,6 +67,7 @@ public class GameManager : MonoBehaviour
     public void EndGame()
     {
         SetInactive();
+        AudioController.StopMusic();
         PauseButton.enabled = false;
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
@@ -78,6 +79,7 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void ResetGame()
     {
+        AudioController.Reset();
         GlizzySpawner.Reset();
         Player.Reset();
         Reset();

@@ -124,6 +124,7 @@ public class Player : MonoBehaviour
     /// <param name="glizzy">The Glizzy eaten.</param>
     private void EatGlizzy(Glizzy glizzy)
     {
+        AudioController.PlayEffect(glizzy.SoundEffect);
         HungerManager.Hunger += glizzy.HungerValue;
         GameManager.Score += glizzy.Score;
         if (glizzy.Power != PowerManager.Power.Normal)
