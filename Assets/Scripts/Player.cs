@@ -112,8 +112,8 @@ public class Player : MonoBehaviour
             {
                 Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
                 touchedPos.y = transform.position.y;
-                transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed * 1.5f);
-
+                //transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed * 1.5f);
+                transform.position = touchedPos;
             }
         }
     }

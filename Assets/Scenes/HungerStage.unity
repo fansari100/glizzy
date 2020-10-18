@@ -1591,7 +1591,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   HungerBar: {fileID: 1492747397}
   GameManager: {fileID: 341180296}
-  _drainRate: 3
+  _drainRate: 1
   _freezeDrainRate: 0.01
 --- !u!1 &1592524658
 GameObject:
