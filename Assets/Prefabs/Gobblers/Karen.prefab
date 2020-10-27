@@ -21,8 +21,20 @@ PrefabInstance:
       objectReference: {fileID: 21300000, guid: 83c801d0fc5ca471bb14c5f43b3fd708, type: 3}
     - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
       propertyPath: _price
-      value: 0
+      value: 100
       objectReference: {fileID: 0}
+    - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
+      propertyPath: _face
+      value: 
+      objectReference: {fileID: 21300000, guid: 4c59f35113a6a4ad49910d745cb15edf, type: 3}
+    - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
+      propertyPath: _eye
+      value: 
+      objectReference: {fileID: 21300000, guid: 5ed5ca52e55d040d7929cc88ab9e08fc, type: 3}
+    - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
+      propertyPath: _mouth
+      value: 
+      objectReference: {fileID: 21300000, guid: d3339f696de844118ae1ffd9899f8537, type: 3}
     - target: {fileID: 5270504655040672083, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

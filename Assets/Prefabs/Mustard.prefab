@@ -19,6 +19,10 @@ PrefabInstance:
       propertyPath: _hungerValue
       value: 50
       objectReference: {fileID: 0}
+    - target: {fileID: 1741402091395391849, guid: f08ada44067274d1b93341d46e33e753, type: 3}
+      propertyPath: _biteEffect
+      value: 
+      objectReference: {fileID: 8300000, guid: 8a5c390b3905c4fa1bc2bf10a52258c8, type: 3}
     - target: {fileID: 4608314487157522644, guid: f08ada44067274d1b93341d46e33e753, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

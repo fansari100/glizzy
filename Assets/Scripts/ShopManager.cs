@@ -8,7 +8,9 @@ public class ShopManager : MonoBehaviour
 {
     [SerializeField] private Gobbler[] Gobblers;
     [SerializeField] private Text GobblerName;
-    [SerializeField] private Image GobblerImage;
+    [SerializeField] private Image GobblerFace;
+    [SerializeField] private Image GobblerMouth;
+    [SerializeField] private Image GobblerEye;
     [SerializeField] private Button GobblerButton;
     [SerializeField] private Text GobblerPrice;
 
@@ -73,7 +75,9 @@ public class ShopManager : MonoBehaviour
     {
         Gobbler gobbler = Gobblers[_currentIndex];
         GobblerName.text = gobbler.Name;
-        GobblerImage.sprite = gobbler.Image;
+        GobblerFace.sprite = gobbler.Face;
+        GobblerMouth.sprite = gobbler.Mouth;
+        GobblerEye.sprite = gobbler.Eye;
 
         string gobblerPrice = gobbler.Price.ToString();
         if (gobbler.Name == StatManager.CurrentGobbler)

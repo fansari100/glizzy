@@ -23,7 +23,9 @@ public class Player : MonoBehaviour
 
     [SerializeField] private float Speed;
     [SerializeField] private Rigidbody2D RigidBody;
-    [SerializeField] private SpriteRenderer SpriteRenderer;
+    [SerializeField] private SpriteRenderer FaceRenderer;
+    [SerializeField] private SpriteRenderer EyeRenderer;
+    [SerializeField] private SpriteRenderer MouthRenderer;
     [SerializeField] private GameManager GameManager;
     [SerializeField] private PowerManager _powerManager;
     [SerializeField] private HungerManager _hungerManager;
@@ -52,7 +54,20 @@ public class Player : MonoBehaviour
             {
                 Grow();
             }
-            MouseMove();
+            #if UNITY_IOS || UNITY_ANDROID
+                //TiltMove();
+                DragMove();
+            #else
+                MouseMove();
+            #endif
+            if (transform.position.x < -CameraController.ScreenBounds.x)
+            {
+                transform.position = new Vector3(-CameraController.ScreenBounds.x, transform.position.y, transform.position.z);
+            }
+            else if (transform.position.x > CameraController.ScreenBounds.x)
+            {
+                transform.position = new Vector3(CameraController.ScreenBounds.x, transform.position.y, transform.position.z);
+            }
             //TiltMove();
             //DragMove();
         }
@@ -73,7 +88,7 @@ public class Player : MonoBehaviour
     private void TiltMove()
     {
         Vector3 direction = new Vector3 (Input.acceleration.x, 0.0f, 0.0f);
-        RigidBody.velocity = direction.normalized * Speed;
+        RigidBody.velocity = direction.normalized * Speed * 0.7f;
     }
 
     /// <summary>
@@ -97,8 +112,8 @@ public class Player : MonoBehaviour
             {
                 Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
                 touchedPos.y = transform.position.y;
-                transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed);
-
+                //transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed * 1.5f);
+                transform.position = touchedPos;
             }
         }
     }
@@ -109,6 +124,7 @@ public class Player : MonoBehaviour
     /// <param name="glizzy">The Glizzy eaten.</param>
     private void EatGlizzy(Glizzy glizzy)
     {
+        AudioController.PlayEffect(glizzy.SoundEffect);
         HungerManager.Hunger += glizzy.HungerValue;
         GameManager.Score += glizzy.Score;
         if (glizzy.Power != PowerManager.Power.Normal)
@@ -137,7 +153,9 @@ public class Player : MonoBehaviour
         {
             if (gobbler.Name == StatManager.CurrentGobbler)
             {
-                SpriteRenderer.sprite = gobbler.Image;
+                FaceRenderer.sprite = gobbler.Face;
+                EyeRenderer.sprite = gobbler.Eye;
+                MouthRenderer.sprite = gobbler.Mouth;
                 break;
             }
         }
