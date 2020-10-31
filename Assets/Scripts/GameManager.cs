@@ -15,6 +15,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GlizzySpawner GlizzySpawner;
     [SerializeField] private GameObject PauseScreen;
     [SerializeField] private Button PauseButton;
+    [SerializeField] private AudioClip GameOverEffect;
     
     /// <summary>
     /// Represents the counts of each Glizzy.Type on screen.
@@ -68,6 +69,7 @@ public class GameManager : MonoBehaviour
     {
         SetInactive();
         AudioController.StopMusic();
+        AudioController.PlayEffect(GameOverEffect);
         PauseButton.enabled = false;
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
@@ -139,10 +141,10 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Reset()
     {
-        //AudioSource.Play();
         Score = 0;
         ClearGlizzies();
         RetryButton.SetActive(false);
+        PauseButton.enabled = true;
         InitializeActiveGlizzies();
         SetActive();
     }
