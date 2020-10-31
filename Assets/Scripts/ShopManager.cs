@@ -36,7 +36,7 @@ public class ShopManager : MonoBehaviour
     /// </summary>
     private void AddListeners()
     {
-        LeftButton.onClick.AddListener(delegate {NextGobbler(1); UpdateGobbler();});
+        LeftButton.onClick.AddListener(delegate {NextGobbler(-1); UpdateGobbler();});
         RightButton.onClick.AddListener(delegate {NextGobbler(1); UpdateGobbler();});
         GobblerButton.onClick.AddListener(delegate {ChooseGobbler(); UpdateInterface( );});
     }
@@ -104,7 +104,7 @@ public class ShopManager : MonoBehaviour
     /// <param name="increment">The indices + direction to shift.</param>
     private void NextGobbler(int increment)
     {
-        _currentIndex = Mathf.Abs(_currentIndex + increment) % Gobblers.Length;
+        _currentIndex = (_currentIndex + Gobblers.Length + increment) % Gobblers.Length;
     }
 
     /// <summary>
