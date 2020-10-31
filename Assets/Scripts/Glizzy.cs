@@ -22,6 +22,7 @@ public class Glizzy : MonoBehaviour
     [SerializeField] private float _speed;
     [SerializeField] private float _hungerValue;
     [SerializeField] private AudioClip _biteEffect;
+    [SerializeField] private AudioClip _defaultEffect;
 
     /// <summary>
     /// Represents the Power gained when eating the Glizzy.
@@ -84,7 +85,12 @@ public class Glizzy : MonoBehaviour
     /// <summary>
     /// Represents the bite sound effect.
     /// </summary>
-    public AudioClip SoundEffect => _biteEffect;
+    /// <value>Get/Sets _biteEffect.</value>
+    public AudioClip SoundEffect
+    {
+        get => _biteEffect;
+        set => _biteEffect = _defaultEffect;
+    }
 
     /// <summary>
     /// Moves the GLizzy and checks if it it out of bounds.

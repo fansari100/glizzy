@@ -76,6 +76,10 @@ public class GlizzySpawner : MonoBehaviour
         glizzy.GameManager = GameManager;
         glizzy.Speed = _speed;
         Player.PowerManager.ApplyType(glizzy);
+        if (glizzy.Status == Glizzy.Type.Magnetic)
+        {
+            glizzy.SoundEffect = null;
+        }
     }
 
     /// <summary>
@@ -88,7 +92,7 @@ public class GlizzySpawner : MonoBehaviour
         int rand = Random.Range(0, 100);
         switch (rand)
         {
-            case int n when (rand >= 98):
+            case int n when (rand >= 0):
                 index = Random.Range(2, 4);
                 break;
             case int n when (rand >= 96):

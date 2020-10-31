@@ -103,6 +103,7 @@ MonoBehaviour:
   _speed: 5
   _hungerValue: 50
   _biteEffect: {fileID: 8300000, guid: 1d20b4840f1b84cd6b0158eafc61bcb4, type: 3}
+  _defaultEffect: {fileID: 8300000, guid: 1d20b4840f1b84cd6b0158eafc61bcb4, type: 3}
 --- !u!70 &625319109021826893
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
