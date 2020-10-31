@@ -72,8 +72,6 @@ public class Player : MonoBehaviour
             {
                 transform.position = new Vector3(CameraController.ScreenBounds.x, transform.position.y, transform.position.z);
             }
-            //TiltMove();
-            //DragMove();
         }
     }
 

@@ -11,6 +11,8 @@ public class GlizzySpawner : MonoBehaviour
     [SerializeField] private float _spawnWidth;
     [SerializeField] private float _spawnGap;
     [SerializeField] private float _speed;
+    [SerializeField] private int _upgradeThreshold;
+    [SerializeField] private int _downgradeThreshold;
 
     private float _playTime;
     private float _spawnTime;
@@ -90,12 +92,18 @@ public class GlizzySpawner : MonoBehaviour
     {
         int index = 0;
         int rand = Random.Range(0, 100);
+        int buffer = 0;
+        // Don't spawn effect glizzies if magnet is active.
+        if (Player.PowerManager.ActivePower == PowerManager.Power.Magnet)
+        {
+            buffer = 101;
+        }
         switch (rand)
         {
-            case int n when (rand >= 0):
+            case int n when (rand >= _upgradeThreshold + buffer):
                 index = Random.Range(2, 4);
                 break;
-            case int n when (rand >= 96):
+            case int n when (rand >= _downgradeThreshold + buffer):
                 index = Random.Range(4, 6);
                 break;
             case int n when (rand >= 70):
