@@ -9,15 +9,15 @@ public class AudioController : MonoBehaviour
     private static Dictionary<string, AudioSource> _audioSources;
     private static AudioController _instance;
 
-    private static AudioSource Music
-    {
-        get => _audioSources["music"];
-    }
+    /// <summary>
+    /// Represents the music AudioSource.
+    /// </summary>
+    private static AudioSource Music => _audioSources["music"];
 
-    private static AudioSource Effect
-    {
-        get => _audioSources["effect"];
-    }
+    /// <summary>
+    /// Represents the effect AudioSource.
+    /// </summary>
+    private static AudioSource Effect => _audioSources["effect"];
 
     /// <summary>
     /// Configures the music and effect AudioSource in the AudioController's children.
@@ -40,6 +40,10 @@ public class AudioController : MonoBehaviour
         Effect.PlayOneShot(effect);
     }
 
+    /// <summary>
+    /// Plays a an AudioClip with the music AudioSource.
+    /// </summary>
+    /// <param name="music">The clip to play.</param>
     public static void PlayMusic(AudioClip music)
     {
         StopMusic();
@@ -47,16 +51,26 @@ public class AudioController : MonoBehaviour
         Music.Play();
     }
 
+    /// <summary>
+    /// Replays the music AudioSource's AudioClip.
+    /// </summary>
     public static void Reset()
     {
         Music.Play();
     }
 
+    /// <summary>
+    /// Stops the music AudioSource.
+    /// </summary>
     public static void StopMusic()
     {
         Music.Stop();
     }
 
+    /// <summary>
+    /// Pauses/Unpauses the music AudioSource.
+    /// </summary>
+    /// <param name="isPause">Whether to pause or unpause.</param>
     public static void TogglePause(bool isPause)
     {
         if (isPause) {

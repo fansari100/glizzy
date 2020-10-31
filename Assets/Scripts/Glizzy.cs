@@ -81,7 +81,10 @@ public class Glizzy : MonoBehaviour
     /// <value>Gets/Sets Status.</value>
     public Type Status{get; set;}
 
-    public AudioClip SoundEffect {get => _biteEffect;}
+    /// <summary>
+    /// Represents the bite sound effect.
+    /// </summary>
+    public AudioClip SoundEffect => _biteEffect;
 
     /// <summary>
     /// Moves the GLizzy and checks if it it out of bounds.

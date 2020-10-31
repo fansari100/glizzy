@@ -15,6 +15,10 @@ public class Player : MonoBehaviour
         private set => _powerManager = value;
     }
 
+    /// <summary>
+    /// Represents the Player's HungerManager.
+    /// </summary>
+    /// <value>Gets/Sets _hungerManager.</value>
     public HungerManager HungerManager
     {
         get => _hungerManager;
@@ -162,13 +166,16 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Shrinks the player's size.
+    /// Shrinks the Player's size.
     /// </summary>
     private void Shrink()
     {
         transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
     }
 
+    /// <summary>
+    /// Grows the Player's size.
+    /// </summary>
     private void Grow()
     {
         transform.localScale = Vector3.one;
