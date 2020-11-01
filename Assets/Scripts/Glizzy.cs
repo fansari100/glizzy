@@ -139,7 +139,8 @@ public class Glizzy : MonoBehaviour
     private void MoveMagnet()
     {
         float step = 25f * Time.deltaTime;
-        transform.position = Vector3.MoveTowards(transform.position, Player.transform.position, step);
+        Vector3 newPosition = Vector3.MoveTowards(transform.position, Player.transform.position, step);
+        transform.position = new Vector3(newPosition.x, newPosition.y, transform.position.z);
     }
 
     /// <summary>
