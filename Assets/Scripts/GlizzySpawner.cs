@@ -65,7 +65,7 @@ public class GlizzySpawner : MonoBehaviour
         _playTime += Time.deltaTime;
         _spawnTime += Time.deltaTime;
         _spawnGap = Mathf.Max(0.3f, 1f - (_playTime / 120f));
-        _speed = Mathf.Min(20f, 5f + _playTime / 15f);
+        _speed = Mathf.Min(25f, 5f + _playTime / 12f);
     }
 
     /// <summary>
@@ -76,7 +76,7 @@ public class GlizzySpawner : MonoBehaviour
         Glizzy glizzy = Instantiate(GetRandomGlizzy(), GetRandomPosition(), Quaternion.identity).GetComponent<Glizzy>();
         glizzy.Player = Player;
         glizzy.GameManager = GameManager;
-        glizzy.Speed = _speed;
+        glizzy.Speed = Random.Range(5, _speed);
         Player.PowerManager.ApplyType(glizzy);
         if (glizzy.Status == Glizzy.Type.Magnetic)
         {
