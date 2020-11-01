@@ -171,7 +171,7 @@ public class Player : MonoBehaviour
     {
         if (_powerManager.ActivePower != PowerManager.Power.Stink)
         {
-            transform.localScale = Vector3.one;
+            transform.localScale = new Vector3(0.75f, 0.75f, 0.75f);
         }
         if (_powerManager.ActivePower != PowerManager.Power.Burn)
         {

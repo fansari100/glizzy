@@ -10,4 +10,14 @@ public class CameraController : MonoBehaviour
     /// Represents the screenbounds of the camera in world coordinates.
     /// </summary>
     public static Vector3 ScreenBounds => _screenBounds;
+
+    /// <summary>
+    /// Scales the camera based on the screen resolution.
+    /// </summary>
+    void Start () {
+        float currentRatio = Screen.width / Screen.height;
+        float targetRatio = 1080f / 1920f;
+        float newRatio = targetRatio / currentRatio;
+        Camera.main.orthographicSize = newRatio * Camera.main.orthographicSize;
+    }
 }
