@@ -8,8 +8,7 @@ using UnityEngine.UI;
 /// </summary>
 public class MenuButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    private const float ShrinkScale = 0.9f;
-    private const float GrowScale = 1.0F;
+    private const float ShrinkScale = 0.7f;
 
     [SerializeField] private RectTransform _rt;
     [SerializeField] private Image _image;
@@ -44,7 +43,7 @@ public class MenuButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     /// <param name="data"></param>
     public void OnPointerUp(PointerEventData data)
     {
-        SetScale(GrowScale);
+        SetScale(1f);
         ToggleImage();
     }
 

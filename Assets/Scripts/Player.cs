@@ -177,6 +177,7 @@ public class Player : MonoBehaviour
         Vector3 targetScale = Vector3.Scale(_defaultScale, new Vector3(0.5f, 0.5f, 0.5f));
         Vector3 shrinkScale = Vector3.Scale(transform.localScale, new Vector3(0.9f, 0.9f, 0.9f));
         transform.localScale = Vector3.Max(targetScale, shrinkScale);
+        FaceRenderer.color = Color.green;
     }
 
     /// <summary>
@@ -198,18 +199,11 @@ public class Player : MonoBehaviour
         {
             Grow();
         }
-        if (_powerManager.ActivePower != PowerManager.Power.Burn)
+        if (_powerManager.ActivePower != PowerManager.Power.Burn &&
+            _powerManager.ActivePower != PowerManager.Power.Stink)
         {
             FaceRenderer.color = Color.white;
         }
-    }
-
-    /// <summary>
-    /// Sets the Player's face SpriteRenderer to black.
-    /// </summary>
-    private void Burn()
-    {
-        FaceRenderer.color = Color.black;
     }
 
     /// <summary>
@@ -223,7 +217,7 @@ public class Player : MonoBehaviour
                 Shrink();
                 goto default;
             case PowerManager.Power.Burn:
-                Burn();
+                FaceRenderer.color = Color.black;
                 goto default;
             default:
                 Normal();
