@@ -35,11 +35,14 @@ public class Player : MonoBehaviour
     [SerializeField] private HungerManager _hungerManager;
     [SerializeField] private Gobbler[] Gobblers;
 
+    private Vector3 _defaultScale;
+
     /// <summary>
     /// Sets the Player's sprite to the current Gobbler.
     /// </summary>
     void Start()
     {
+        ScalePlayer();
         SetGobbler();
     }
 
@@ -75,6 +78,16 @@ public class Player : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collider)
     {
         EatGlizzy(collider.GetComponent<Glizzy>());
+    }
+
+    /// <summary>
+    /// Sets the Player's localScale based on the screen width.
+    /// </summary>
+    private void ScalePlayer()
+    {
+        float width = Camera.main.orthographicSize * 2f * Screen.width / Screen.height;
+        transform.localScale = new Vector3(width / 9f, width / 9f, width / 9f);
+        _defaultScale = transform.localScale;
     }
 
     /// <summary>
@@ -161,7 +174,19 @@ public class Player : MonoBehaviour
     /// </summary>
     private void Shrink()
     {
-        transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+        Vector3 targetScale = Vector3.Scale(_defaultScale, new Vector3(0.5f, 0.5f, 0.5f));
+        Vector3 shrinkScale = Vector3.Scale(transform.localScale, new Vector3(0.9f, 0.9f, 0.9f));
+        transform.localScale = Vector3.Max(targetScale, shrinkScale);
+    }
+
+    /// <summary>
+    /// Grows the Player's size.
+    /// </summary>
+    private void Grow()
+    {
+        Vector3 targetScale = _defaultScale;
+        Vector3 shrinkScale = Vector3.Scale(transform.localScale, new Vector3(1.1f, 1.1f, 1.1f));
+        transform.localScale = Vector3.Min(targetScale, shrinkScale);
     }
 
     /// <summary>
@@ -171,7 +196,7 @@ public class Player : MonoBehaviour
     {
         if (_powerManager.ActivePower != PowerManager.Power.Stink)
         {
-            transform.localScale = new Vector3(0.75f, 0.75f, 0.75f);
+            Grow();
         }
         if (_powerManager.ActivePower != PowerManager.Power.Burn)
         {

@@ -297,17 +297,11 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 475367156}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1e90fc74f3ad4dc08fe7c6a6a398df4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  oldSize: 0
-  currentRatio: 0
-  desiredRatio: 0
-  screenHeight: 0
-  screenwidth: 0
-  ratioRatio: 0
 --- !u!1001 &761482100
 PrefabInstance:
   m_ObjectHideFlags: 0
