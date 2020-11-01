@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 194126716}
   - component: {fileID: 194126715}
   - component: {fileID: 194126714}
+  - component: {fileID: 194126717}
   m_Layer: 5
   m_Name: MusicVolume
   m_TagString: Untagged
@@ -154,7 +155,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1412459521}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -179,7 +180,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -192,7 +193,7 @@ MonoBehaviour:
     m_HighlightedSprite: {fileID: 0}
     m_PressedSprite: {fileID: 0}
     m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 21300000, guid: a566fc03e1c6944d6b013f233fabc01c, type: 3}
   m_AnimationTriggers:
     m_NormalTrigger: Normal
     m_HighlightedTrigger: Highlighted
@@ -228,6 +229,18 @@ MonoBehaviour:
           m_StringArgument: music
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 4359055834979703569, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+        m_TargetAssemblyTypeName: AudioController, Assembly-CSharp
+        m_MethodName: ToggleMute
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: effect
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &194126715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -248,8 +261,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 5241bd4e05c394742a27769e083fe8a7, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -266,6 +279,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 194126712}
   m_CullTransparentMesh: 0
+--- !u!114 &194126717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 194126712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 194126713}
+  _image: {fileID: 194126715}
+  _isToggle: 1
+  _playerPref: musicMute
+  _onImage: {fileID: 21300000, guid: 5241bd4e05c394742a27769e083fe8a7, type: 3}
+  _offImage: {fileID: 21300000, guid: a566fc03e1c6944d6b013f233fabc01c, type: 3}
 --- !u!1 &275315537
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,6 +309,7 @@ GameObject:
   - component: {fileID: 275315541}
   - component: {fileID: 275315540}
   - component: {fileID: 275315539}
+  - component: {fileID: 275315542}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -323,7 +355,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -410,6 +442,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 275315537}
   m_CullTransparentMesh: 0
+--- !u!114 &275315542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 275315537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 275315538}
+  _image: {fileID: 275315540}
+  _isToggle: 0
+  _playerPref: 
+  _onImage: {fileID: 21300000, guid: c5e095b467a5349c590ce36776f1cae9, type: 3}
+  _offImage: {fileID: 21300000, guid: c5e095b467a5349c590ce36776f1cae9, type: 3}
 --- !u!1 &292009323
 GameObject:
   m_ObjectHideFlags: 0
@@ -1238,6 +1288,7 @@ GameObject:
   - component: {fileID: 1194953337}
   - component: {fileID: 1194953336}
   - component: {fileID: 1194953335}
+  - component: {fileID: 1194953338}
   m_Layer: 5
   m_Name: ShopButton
   m_TagString: Untagged
@@ -1283,7 +1334,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1370,6 +1421,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1194953333}
   m_CullTransparentMesh: 0
+--- !u!114 &1194953338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194953333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 1194953334}
+  _image: {fileID: 1194953336}
+  _isToggle: 0
+  _playerPref: 
+  _onImage: {fileID: 21300000, guid: c5e095b467a5349c590ce36776f1cae9, type: 3}
+  _offImage: {fileID: 21300000, guid: c5e095b467a5349c590ce36776f1cae9, type: 3}
 --- !u!1 &1336271760
 GameObject:
   m_ObjectHideFlags: 0
@@ -1388,7 +1457,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1336271761
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1401,7 +1470,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1412459521}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
@@ -1544,8 +1613,8 @@ RectTransform:
   - {fileID: 275315538}
   - {fileID: 1194953334}
   - {fileID: 851365807}
-  - {fileID: 194126713}
   - {fileID: 1336271761}
+  - {fileID: 194126713}
   m_Father: {fileID: 1046036218}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
