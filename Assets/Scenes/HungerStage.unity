@@ -164,7 +164,7 @@ MonoBehaviour:
   _spawnWidth: 0.9
   _spawnGap: 0.5
   _speed: 5
-  _upgradeThreshold: 0
+  _upgradeThreshold: 98
   _downgradeThreshold: 85
 --- !u!4 &183086483
 Transform:
