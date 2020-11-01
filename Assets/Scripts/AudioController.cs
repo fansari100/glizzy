@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -28,6 +29,16 @@ public class AudioController : MonoBehaviour
         _audioSources = new Dictionary<string, AudioSource>();
         _audioSources.Add("music", transform.Find("MusicSource").GetComponent<AudioSource>());
         _audioSources.Add("effect", transform.Find("EffectSource").GetComponent<AudioSource>());
+        ConfigureSettings();
+    }
+
+    /// <summary>
+    /// Configures the mute and volume settings of the AudioSources based on PlayerPrefs.
+    /// </summary>
+    private static void ConfigureSettings()
+    {
+        _audioSources["music"].mute = !Convert.ToBoolean(PlayerPrefs.GetInt("musicMute", 1));
+        _audioSources["effect"].mute = !Convert.ToBoolean(PlayerPrefs.GetInt("effectMute", 1));
     }
 
     /// <summary>
@@ -79,5 +90,17 @@ public class AudioController : MonoBehaviour
         else {
             Music.UnPause();
         }
+    }
+
+    /// <summary>
+    /// Mutes/Unmutes the input AudioSource.
+    /// </summary>
+    /// <param name="audioSource">The AudioSource to mute.</param>
+    public static void ToggleMute(string audioSourceName)
+    {
+        AudioSource audioSource = _audioSources[audioSourceName];
+        audioSource.mute = !audioSource.mute;
+        PlayerPrefs.SetInt(audioSourceName + "Mute", Convert.ToInt32(!audioSource.mute));
+        PlayerPrefs.Save();
     }
 }

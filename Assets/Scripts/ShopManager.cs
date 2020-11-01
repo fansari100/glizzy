@@ -66,6 +66,7 @@ public class ShopManager : MonoBehaviour
     private void SaveGobbler()
     {
         StatManager.CurrentGobbler = Gobblers[_currentIndex].Name;
+        PlayerPrefs.Save();
     }
 
     /// <summary>
