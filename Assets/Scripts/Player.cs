@@ -50,14 +50,7 @@ public class Player : MonoBehaviour
     {
         if (GameManager.IsActive)
         {
-            if (_powerManager.ActivePower == PowerManager.Power.Stink)
-            {
-                Shrink();
-            }
-            else
-            {
-                Grow();
-            }
+            ApplyPower();
             #if UNITY_IOS || UNITY_ANDROID
                 //TiltMove();
                 DragMove();
@@ -174,8 +167,42 @@ public class Player : MonoBehaviour
     /// <summary>
     /// Grows the Player's size.
     /// </summary>
-    private void Grow()
+    private void Normal()
     {
-        transform.localScale = Vector3.one;
+        if (_powerManager.ActivePower != PowerManager.Power.Stink)
+        {
+            transform.localScale = Vector3.one;
+        }
+        if (_powerManager.ActivePower != PowerManager.Power.Burn)
+        {
+            FaceRenderer.color = Color.white;
+        }
+    }
+
+    /// <summary>
+    /// Sets the Player's face SpriteRenderer to black.
+    /// </summary>
+    private void Burn()
+    {
+        FaceRenderer.color = Color.black;
+    }
+
+    /// <summary>
+    /// Applies the active power to the Player.
+    /// </summary>
+    private void ApplyPower()
+    {
+        switch (_powerManager.ActivePower)
+        {
+            case PowerManager.Power.Stink:
+                Shrink();
+                goto default;
+            case PowerManager.Power.Burn:
+                Burn();
+                goto default;
+            default:
+                Normal();
+                break;
+        }
     }
 }
