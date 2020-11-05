@@ -35,6 +35,14 @@ PrefabInstance:
       propertyPath: _biteEffect
       value: 
       objectReference: {fileID: 8300000, guid: 5fd75ebf5aaae4a6098e1e30fae3e20d, type: 3}
+    - target: {fileID: 1741402091395391849, guid: f08ada44067274d1b93341d46e33e753, type: 3}
+      propertyPath: _type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569450026756158907, guid: f08ada44067274d1b93341d46e33e753, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: b6d55cb3f3fb749de8a5755ffe22fdbf, type: 2}
     - target: {fileID: 4608314487157522644, guid: f08ada44067274d1b93341d46e33e753, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

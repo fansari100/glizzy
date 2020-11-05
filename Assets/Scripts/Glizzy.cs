@@ -17,8 +17,10 @@ public class Glizzy : MonoBehaviour
     
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Rigidbody2D Rigidbody;
+    [SerializeField] private Animator Animator;
     [SerializeField] private PowerManager.Power _power;
     [SerializeField] private int _score;
+    [SerializeField] private int _type;
     [SerializeField] private float _speed;
     [SerializeField] private float _hungerValue;
     [SerializeField] private AudioClip _biteEffect;
@@ -90,6 +92,18 @@ public class Glizzy : MonoBehaviour
     {
         get => _biteEffect;
         set => _biteEffect = _defaultEffect;
+    }
+
+    /// <summary>
+    /// Configures the animation and mirror of the Glizzy.
+    /// </summary>
+    void Start()
+    {
+        Animator.SetInteger("type", _type);
+        if (Random.Range(0, 2) == 1)
+        {
+            SpriteRenderer.flipX = true;
+        }
     }
 
     /// <summary>
