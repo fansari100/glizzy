@@ -5,6 +5,9 @@
 /// </summary>
 public class Player : MonoBehaviour
 {
+    private readonly Vector3 ShrinkFactor = new Vector3(0.9f, 0.9f, 0.9f);
+    private readonly Vector3 GrowFactor = new Vector3(1.1f, 1.1f, 1.1f);
+
     /// <summary>
     /// Represents the Player's PowerManager.
     /// </summary>
@@ -36,6 +39,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Gobbler[] Gobblers;
 
     private Vector3 _defaultScale;
+    private int _mouthState;
 
     /// <summary>
     /// Sets the Player's sprite to the current Gobbler.
@@ -53,7 +57,7 @@ public class Player : MonoBehaviour
     {
         if (GameManager.IsActive)
         {
-            ApplyPower();
+            Animate();
             #if UNITY_IOS || UNITY_ANDROID
                 //TiltMove();
                 DragMove();
@@ -78,6 +82,43 @@ public class Player : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collider)
     {
         EatGlizzy(collider.GetComponent<Glizzy>());
+        _mouthState = 1;
+    }
+    
+    /// <summary>
+    /// Updates the Player's appearance.
+    /// </summary>
+    private void Animate()
+    {
+        AnimateEat();
+        AnimatePower();
+    }
+
+    /// <summary>
+    /// Updates the eating animation.
+    /// </summary>
+    private void AnimateEat()
+    {
+        switch (_mouthState)
+        {
+            case 0:
+                MouthRenderer.transform.localScale = 
+                    ScaleTowards(MouthRenderer.transform.localScale, Vector3.one, GrowFactor * 3f);
+                EyeRenderer.transform.localScale = 
+                    ScaleTowards(EyeRenderer.transform.localScale, Vector3.one, ShrinkFactor * 3f);
+                break;
+            // Close mouth for 5 frames.
+            case 5:
+                _mouthState = 0;
+                break;
+            default:
+                MouthRenderer.transform.localScale = 
+                    ScaleTowards(MouthRenderer.transform.localScale, Vector3.one * 0.1f, ShrinkFactor / 3f);
+                EyeRenderer.transform.localScale = 
+                    ScaleTowards(EyeRenderer.transform.localScale, Vector3.one * 2f, GrowFactor * 3f);
+                _mouthState++;
+                break;
+        }
     }
 
     /// <summary>
@@ -95,7 +136,7 @@ public class Player : MonoBehaviour
     /// </summary>
     private void TiltMove()
     {
-        Vector3 direction = new Vector3 (Input.acceleration.x, 0.0f, 0.0f);
+        Vector3 direction = new Vector3 (Input.acceleration.x, 0f, 0f);
         RigidBody.velocity = direction.normalized * Speed * 0.7f;
     }
 
@@ -170,34 +211,36 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Shrinks the Player's size.
+    /// Scales the input vector towards the target vector by the scale factor.
     /// </summary>
-    private void Shrink()
+    /// <param name="input">The vector to scale.</param>
+    /// <param name="target">The target vector to scale to.</param>
+    /// <param name="scaleFactor">The scale vector to scale by.</param>
+    /// <returns></returns>
+    private Vector3 ScaleTowards(Vector3 input, Vector3 target, Vector3 scaleFactor)
     {
-        Vector3 targetScale = Vector3.Scale(_defaultScale, new Vector3(0.5f, 0.5f, 0.5f));
-        Vector3 shrinkScale = Vector3.Scale(transform.localScale, new Vector3(0.9f, 0.9f, 0.9f));
-        transform.localScale = Vector3.Max(targetScale, shrinkScale);
-        FaceRenderer.color = Color.green;
+        Vector3 scale = Vector3.Scale(input, scaleFactor);
+        float scaleSize = Vector3.Magnitude(scale);
+        float inputSize = Vector3.Magnitude(input);
+        float targetSize = Vector3.Magnitude(target);
+        if (scaleSize < inputSize)
+        {
+            return scaleSize < targetSize ? target : scale;
+        }
+        else
+        {
+            return scaleSize < targetSize ? scale : target;
+        }
     }
 
     /// <summary>
-    /// Grows the Player's size.
-    /// </summary>
-    private void Grow()
-    {
-        Vector3 targetScale = _defaultScale;
-        Vector3 shrinkScale = Vector3.Scale(transform.localScale, new Vector3(1.1f, 1.1f, 1.1f));
-        transform.localScale = Vector3.Min(targetScale, shrinkScale);
-    }
-
-    /// <summary>
-    /// Grows the Player's size.
+    /// Returns the Player's appearance to the default state.
     /// </summary>
     private void Normal()
     {
         if (_powerManager.ActivePower != PowerManager.Power.Stink)
         {
-            Grow();
+            transform.localScale = ScaleTowards(transform.localScale, _defaultScale, GrowFactor);
         }
         if (_powerManager.ActivePower != PowerManager.Power.Burn &&
             _powerManager.ActivePower != PowerManager.Power.Stink)
@@ -207,17 +250,35 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Applies the active power to the Player.
+    /// Changes the Player's appearance to the stink state.
     /// </summary>
-    private void ApplyPower()
+    private void Stink()
+    {
+        Vector3 target = Vector3.Scale(_defaultScale, new Vector3(0.5f, 0.5f, 0.5f));
+        transform.localScale = ScaleTowards(transform.localScale, target, ShrinkFactor);
+        FaceRenderer.color = Color.green;
+    }
+
+    /// <summary>
+    /// Changes the Player's appearance to the burn state.
+    /// </summary>
+    private void Burn()
+    {
+        FaceRenderer.color = Color.black;
+    }
+
+    /// <summary>
+    /// Changes the Player's appearance based on the current Power.
+    /// </summary>
+    private void AnimatePower()
     {
         switch (_powerManager.ActivePower)
         {
             case PowerManager.Power.Stink:
-                Shrink();
+                Stink();
                 goto default;
             case PowerManager.Power.Burn:
-                FaceRenderer.color = Color.black;
+                Burn();
                 goto default;
             default:
                 Normal();
