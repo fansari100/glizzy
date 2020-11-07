@@ -246,6 +246,7 @@ public class Player : MonoBehaviour
             _powerManager.ActivePower != PowerManager.Power.Stink)
         {
             FaceRenderer.color = Color.white;
+            EyeRenderer.color = Color.white;
         }
     }
 
@@ -256,7 +257,8 @@ public class Player : MonoBehaviour
     {
         Vector3 target = Vector3.Scale(_defaultScale, new Vector3(0.5f, 0.5f, 0.5f));
         transform.localScale = ScaleTowards(transform.localScale, target, ShrinkFactor);
-        FaceRenderer.color = Color.green;
+        FaceRenderer.color = Glizzy.StinkColor;
+        EyeRenderer.color = Glizzy.StinkColor;
     }
 
     /// <summary>
@@ -264,7 +266,8 @@ public class Player : MonoBehaviour
     /// </summary>
     private void Burn()
     {
-        FaceRenderer.color = Color.black;
+        MouthRenderer.color = Glizzy.BurnColor;
+        FaceRenderer.color = Glizzy.BurnColor;
     }
 
     /// <summary>

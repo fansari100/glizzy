@@ -26,6 +26,11 @@ public class Glizzy : MonoBehaviour
     [SerializeField] private AudioClip _biteEffect;
     [SerializeField] private AudioClip _defaultEffect;
 
+    private static readonly Color32 _stinkColor = new Color32(97, 149, 80, 255);
+    private static readonly Color32 _burnColor = new Color32(0, 0, 0, 255);
+    private static readonly Color32 _freezeColor = new Color32(0, 58, 255, 255);
+    private static readonly Color32 _ironColor = new Color32();
+
     /// <summary>
     /// Represents the Power gained when eating the Glizzy.
     /// </summary>
@@ -95,9 +100,33 @@ public class Glizzy : MonoBehaviour
     }
 
     /// <summary>
+    /// Represents the color for the stink power.
+    /// </summary>
+    /// <returns>Gets _stinkColor.</returns>
+    public static Color32 StinkColor => _stinkColor;
+
+    /// <summary>
+    /// Represents the color for the burn power.
+    /// </summary>
+    /// <returns>Gets _burnColor.</returns>
+    public static Color32 BurnColor => _burnColor;
+
+    /// <summary>
+    /// Represents the color for the magnet power.
+    /// </summary>
+    /// <returns>Gets _ironColor.</returns>
+    public static Color32 IronColor => _ironColor;
+
+    /// <summary>
+    /// Represents the color for the freeze power.
+    /// </summary>
+    /// <returns>Gets _freezeColor.</returns>
+    public static Color32 FreezeColor => _freezeColor;
+
+    /// <summary>
     /// Configures the animation and mirror of the Glizzy.
     /// </summary>
-    void Start()
+    void Awake()
     {
         Animator.SetInteger("type", _type);
         if (Random.Range(0, 2) == 1)
@@ -111,7 +140,7 @@ public class Glizzy : MonoBehaviour
     /// </summary>
     void Update()
     {
-        Move();
+        ApplyEffect();
         if (transform.position.y < -GlizzySpawner.ScreenBounds.y)
         {
             GameManager.ActiveGlizzies[Status]--;
@@ -119,18 +148,20 @@ public class Glizzy : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
+    
     /// <summary>
-    /// Moves the Glizzy based on the player's power.
+    /// Updates the Glizzy's properties based on its Power.
     /// </summary>
-    private void Move()
+    private void ApplyEffect()
     {
         switch (Status)
         {
             case Type.Magnetic:
+                SoundEffect = null;
                 MoveMagnet();
                 break;
             case Type.Frozen:
+                SpriteRenderer.color = FreezeColor;
                 MoveFreeze();
                 break;
             default:

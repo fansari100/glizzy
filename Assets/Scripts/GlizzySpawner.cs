@@ -11,8 +11,8 @@ public class GlizzySpawner : MonoBehaviour
     [SerializeField] private float _spawnWidth;
     [SerializeField] private float _spawnGap;
     [SerializeField] private float _speed;
-    [SerializeField] private int _upgradeThreshold;
-    [SerializeField] private int _downgradeThreshold;
+    [SerializeField] private int _upgradeThreshold = 98;
+    [SerializeField] private int _downgradeThreshold = 85;
 
     private float _playTime;
     private float _spawnTime;
@@ -78,10 +78,6 @@ public class GlizzySpawner : MonoBehaviour
         glizzy.GameManager = GameManager;
         glizzy.Speed = Random.Range(5, _speed);
         Player.PowerManager.ApplyType(glizzy);
-        if (glizzy.Status == Glizzy.Type.Magnetic)
-        {
-            glizzy.SoundEffect = null;
-        }
     }
 
     /// <summary>
