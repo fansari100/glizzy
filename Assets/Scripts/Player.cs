@@ -247,6 +247,7 @@ public class Player : MonoBehaviour
         {
             FaceRenderer.color = Color.white;
             EyeRenderer.color = Color.white;
+            MouthRenderer.color = Color.white;
         }
     }
 
@@ -259,6 +260,7 @@ public class Player : MonoBehaviour
         transform.localScale = ScaleTowards(transform.localScale, target, ShrinkFactor);
         FaceRenderer.color = Glizzy.StinkColor;
         EyeRenderer.color = Glizzy.StinkColor;
+        MouthRenderer.color = Color.white;
     }
 
     /// <summary>
@@ -268,6 +270,7 @@ public class Player : MonoBehaviour
     {
         MouthRenderer.color = Glizzy.BurnColor;
         FaceRenderer.color = Glizzy.BurnColor;
+        EyeRenderer.color = Color.white;
     }
 
     /// <summary>

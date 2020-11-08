@@ -483,6 +483,10 @@ PrefabInstance:
       propertyPath: Mute
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4359055835245280055, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 4359055835537796026, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
       propertyPath: m_audioClip
       value: 
