@@ -559,7 +559,7 @@ PrefabInstance:
     - target: {fileID: 1589682311063455443, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
       propertyPath: SceneMusic
       value: 
-      objectReference: {fileID: 8300000, guid: dce9a092c36694893b493b11d29a834c, type: 3}
+      objectReference: {fileID: 8300000, guid: a051d7be58d8e450abf2f548d8713e3e, type: 3}
     - target: {fileID: 3526158349363557083, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
       propertyPath: m_Name
       value: SceneConfiguration

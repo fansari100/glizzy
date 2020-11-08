@@ -28,7 +28,7 @@ public class Glizzy : MonoBehaviour
 
     private static readonly Color32 _stinkColor = new Color32(97, 149, 80, 255);
     private static readonly Color32 _burnColor = new Color32(0, 0, 0, 255);
-    private static readonly Color32 _freezeColor = new Color32(0, 58, 255, 255);
+    private static readonly Color32 _freezeColor = Color.white;
     private static readonly Color32 _ironColor = new Color32();
 
     /// <summary>
