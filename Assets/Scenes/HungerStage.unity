@@ -1022,7 +1022,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 33320bb6ed30c4634a6462820a52faa9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GameManager: {fileID: 341180296}
+  PowerBorder: {fileID: 979295852}
+  _borderSprites:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: e5406a9a188d6439997ff64ced37eea4, type: 3}
+  - {fileID: 0}
+  - {fileID: 0}
   _powerDuration: 5
 --- !u!4 &812682688
 Transform:
@@ -1148,6 +1154,8 @@ GameObject:
   - component: {fileID: 979295848}
   - component: {fileID: 979295847}
   - component: {fileID: 979295851}
+  - component: {fileID: 979295853}
+  - component: {fileID: 979295852}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1252,6 +1260,44 @@ MonoBehaviour:
   FallSpeed: 160
   fallingObjects:
   - {fileID: 391686491}
+--- !u!114 &979295852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979295846}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &979295853
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 979295846}
+  m_CullTransparentMesh: 0
 --- !u!1 &1322807405
 GameObject:
   m_ObjectHideFlags: 0

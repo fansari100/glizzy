@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Manages the Player's current Power.
@@ -17,7 +18,8 @@ public class PowerManager : MonoBehaviour
         Burn
     }
 
-    [SerializeField] private GameManager GameManager;
+    [SerializeField] private Image PowerBorder;
+    [SerializeField] private Sprite[] _borderSprites;
     [SerializeField] private float _powerDuration;
     
     private float _powerStart;
@@ -67,6 +69,17 @@ public class PowerManager : MonoBehaviour
     {
         _powerStart = 0f;
         ActivePower = power;
+        SetBorder(power);
+    }
+
+    /// <summary>
+    /// Sets the UI border based on the current Power.
+    /// </summary>
+    /// <param name="power"></param>
+    private void SetBorder(Power power)
+    {
+        PowerBorder.sprite = _borderSprites[(int)power];
+        PowerBorder.enabled = PowerBorder.sprite == null ? false : true;
     }
 
     /// <summary>
