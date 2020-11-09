@@ -168,11 +168,14 @@ public class Glizzy : MonoBehaviour
     /// <param name="collision">The physics collision.</param>
     void OnCollisionEnter2D(Collision2D collision)
     {
-        Bounce();
-        Hitbox.enabled = false;
-        Collider.enabled = false;
-        IsActive = false;
-        StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
+        if (collision.gameObject.tag == "Barrier")
+        {
+            Bounce();
+            Hitbox.enabled = false;
+            Collider.enabled = false;
+            IsActive = false;
+            StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
+        }
     }
     
     /// <summary>
