@@ -1025,10 +1025,10 @@ MonoBehaviour:
   PowerBorder: {fileID: 979295852}
   _borderSprites:
   - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 4fafba6d2ec7f4539a4c171398af419a, type: 3}
   - {fileID: 21300000, guid: e5406a9a188d6439997ff64ced37eea4, type: 3}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 21300000, guid: 7286dbc6b71d04deea6f920f07d80f76, type: 3}
+  - {fileID: 21300000, guid: ceb82f3d3687d4e639863b4d8a955986, type: 3}
   _powerDuration: 5
 --- !u!4 &812682688
 Transform:
