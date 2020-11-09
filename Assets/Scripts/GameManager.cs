@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Text ScoreText;
     [SerializeField] private GameObject RetryButton;
     [SerializeField] private Text BestScoreText;
+    [SerializeField] private Text CurrentScoreText;
     [SerializeField] private Player Player;
     [SerializeField] private GlizzySpawner GlizzySpawner;
     [SerializeField] private GameObject PauseScreen;
@@ -73,6 +74,7 @@ public class GameManager : MonoBehaviour
         PauseButton.enabled = false;
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
+        CurrentScoreText.text = Score + "";
         RetryButton.SetActive(true);
     }
 
