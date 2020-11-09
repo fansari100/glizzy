@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections;
 
 /// <summary>
 /// The glizzies the player eats.
@@ -18,6 +19,8 @@ public class Glizzy : MonoBehaviour
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Rigidbody2D Rigidbody;
     [SerializeField] private Animator Animator;
+    [SerializeField] private CapsuleCollider2D Collider;
+    [SerializeField] private CapsuleCollider2D Hitbox;
     [SerializeField] private PowerManager.Power _power;
     [SerializeField] private int _score;
     [SerializeField] private int _type;
@@ -25,6 +28,7 @@ public class Glizzy : MonoBehaviour
     [SerializeField] private float _hungerValue;
     [SerializeField] private AudioClip _biteEffect;
     [SerializeField] private AudioClip _defaultEffect;
+    [SerializeField] private AudioClip _bounceEffect;
 
     private static readonly Color32 _stinkColor = new Color32(97, 149, 80, 255);
     private static readonly Color32 _burnColor = new Color32(0, 0, 0, 255);
@@ -100,6 +104,12 @@ public class Glizzy : MonoBehaviour
     }
 
     /// <summary>
+    /// Represents whether the Glizzy is active.
+    /// </summary>
+    /// <value>Gets/Sets IsActive</value>
+    public bool IsActive {get; private set;} = true;
+
+    /// <summary>
     /// Represents the color for the stink power.
     /// </summary>
     /// <returns>Gets _stinkColor.</returns>
@@ -140,13 +150,29 @@ public class Glizzy : MonoBehaviour
     /// </summary>
     void Update()
     {
-        ApplyEffect();
+        if (IsActive)
+        {
+            ApplyEffect();
+        }
         if (transform.position.y < -GlizzySpawner.ScreenBounds.y)
         {
             GameManager.ActiveGlizzies[Status]--;
             Player.HungerManager.Hunger -= Mathf.Max(0f, HungerValue);
             Destroy(gameObject);
         }
+    }
+
+    /// <summary>
+    /// Bounces and disables the Glizzy.
+    /// </summary>
+    /// <param name="collision">The physics collision.</param>
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        Bounce();
+        Hitbox.enabled = false;
+        Collider.enabled = false;
+        IsActive = false;
+        StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
     }
     
     /// <summary>
@@ -247,5 +273,32 @@ public class Glizzy : MonoBehaviour
             Power = PowerManager.Power.Normal;
             HungerValue = 100f;
         }
+    }
+
+    /// <summary>
+    /// Applies a bounce force to the Glizzy.
+    /// </summary>
+    private void Bounce()
+    {
+        Rigidbody.gravityScale = 1f;
+        Rigidbody.AddForce(Vector2.up * 20f);
+        Rigidbody.AddTorque(Random.Range(0, 2) == 1 ? -50f : 50f);
+        AudioController.PlayEffect(_bounceEffect);
+    }
+
+    /// <summary>
+    /// Fades the Glizzy's color over a duration.
+    /// </summary>
+    /// <param name="start">The starting color.</param>
+    /// <param name="end">The target color.</param>
+    /// <param name="duration">The fade duration.</param>
+    /// <returns>An IEnumerator.</returns>
+    IEnumerator Fade(Color start, Color end, float duration) {
+        for (float t = 0f; t < duration; t += Time.deltaTime) {
+            float normalizedTime = t / duration;
+            SpriteRenderer.color = Color.Lerp(start, end, normalizedTime);
+            yield return null;
+        }
+        SpriteRenderer.color = end;
     }
 }

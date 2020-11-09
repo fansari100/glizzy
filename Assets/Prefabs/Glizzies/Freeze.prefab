@@ -39,10 +39,14 @@ PrefabInstance:
       propertyPath: _type
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 1741402091395391849, guid: f08ada44067274d1b93341d46e33e753, type: 3}
+      propertyPath: _bounceEffect
+      value: 
+      objectReference: {fileID: 8300000, guid: 14b92b7ba5e464053a1c838030c92b40, type: 3}
     - target: {fileID: 2569450026756158907, guid: f08ada44067274d1b93341d46e33e753, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: f676c7b9794ae48d0a5e97669663f3cd, type: 2}
+      objectReference: {fileID: 0}
     - target: {fileID: 4608314487157522644, guid: f08ada44067274d1b93341d46e33e753, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

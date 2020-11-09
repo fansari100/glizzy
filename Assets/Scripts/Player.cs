@@ -161,7 +161,6 @@ public class Player : MonoBehaviour
             {
                 Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
                 touchedPos.y = transform.position.y;
-                //transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed * 1.5f);
                 transform.position = touchedPos;
             }
         }
@@ -173,15 +172,18 @@ public class Player : MonoBehaviour
     /// <param name="glizzy">The Glizzy eaten.</param>
     private void EatGlizzy(Glizzy glizzy)
     {
-        AudioController.PlayEffect(glizzy.SoundEffect);
-        HungerManager.Hunger += glizzy.HungerValue;
-        GameManager.Score += glizzy.Score;
-        if (glizzy.Power != PowerManager.Power.Normal)
+        if (glizzy.IsActive)
         {
-            PowerManager.ActivatePower(glizzy.Power);
+            AudioController.PlayEffect(glizzy.SoundEffect);
+            HungerManager.Hunger += glizzy.HungerValue;
+            GameManager.Score += glizzy.Score;
+            if (glizzy.Power != PowerManager.Power.Normal)
+            {
+                PowerManager.ActivatePower(glizzy.Power);
+            }
+            GameManager.ActiveGlizzies[glizzy.Status]--;
+            Destroy(glizzy.gameObject);
         }
-        GameManager.ActiveGlizzies[glizzy.Status]--;
-        Destroy(glizzy.gameObject);
     }
 
     /// <summary>

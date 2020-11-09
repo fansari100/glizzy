@@ -13,7 +13,9 @@ GameObject:
   - component: {fileID: 1741402091395391849}
   - component: {fileID: 625319109021826893}
   - component: {fileID: 1080049583763698649}
-  m_Layer: 0
+  - component: {fileID: -4450969282799286435}
+  - component: {fileID: 2740369992437426725}
+  m_Layer: 8
   m_Name: Glizzy
   m_TagString: Glizzy
   m_Icon: {fileID: 0}
@@ -98,8 +100,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   SpriteRenderer: {fileID: 4608314487157522647}
-  Rigidbody: {fileID: 0}
+  Rigidbody: {fileID: -4450969282799286435}
   Animator: {fileID: 1080049583763698649}
+  Collider: {fileID: 2740369992437426725}
+  Hitbox: {fileID: 625319109021826893}
   _power: 0
   _score: 1
   _type: 0
@@ -107,6 +111,7 @@ MonoBehaviour:
   _hungerValue: 50
   _biteEffect: {fileID: 8300000, guid: 1d20b4840f1b84cd6b0158eafc61bcb4, type: 3}
   _defaultEffect: {fileID: 8300000, guid: 1d20b4840f1b84cd6b0158eafc61bcb4, type: 3}
+  _bounceEffect: {fileID: 8300000, guid: 0294cc233d3a843d1a0a9baa726910ff, type: 3}
 --- !u!70 &625319109021826893
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -117,7 +122,7 @@ CapsuleCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -0.05, y: -0.5}
@@ -142,3 +147,40 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!50 &-4450969282799286435
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4608314487157522646}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 0.1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 6200000, guid: a16bf8165537a4fbd8aab603a8e2d387, type: 2}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!70 &2740369992437426725
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4608314487157522646}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 0.4921875, y: 1.4023438}
+  m_Direction: 0
