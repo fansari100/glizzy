@@ -11,10 +11,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Text ScoreText;
     [SerializeField] private GameObject RetryButton;
     [SerializeField] private Text BestScoreText;
+    [SerializeField] private Text CurrentScoreText;
     [SerializeField] private Player Player;
     [SerializeField] private GlizzySpawner GlizzySpawner;
     [SerializeField] private GameObject PauseScreen;
     [SerializeField] private Button PauseButton;
+    [SerializeField] private AudioClip GameOverEffect;
     
     /// <summary>
     /// Represents the counts of each Glizzy.Type on screen.
@@ -56,9 +58,10 @@ public class GameManager : MonoBehaviour
     private void InitializeActiveGlizzies()
     {
         ActiveGlizzies = new Dictionary<Glizzy.Type, int>();
-        ActiveGlizzies[Glizzy.Type.Normal] = 0;
-        ActiveGlizzies[Glizzy.Type.Magnetic] = 0;
-        ActiveGlizzies[Glizzy.Type.Frozen] = 0;
+        foreach (Glizzy.Type type in Enum.GetValues(typeof(Glizzy.Type)))
+        {
+            ActiveGlizzies[type] = 0;
+        }
     }
 
     /// <summary>
@@ -68,9 +71,11 @@ public class GameManager : MonoBehaviour
     {
         SetInactive();
         AudioController.StopMusic();
+        AudioController.PlayEffect(GameOverEffect);
         PauseButton.enabled = false;
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
+        CurrentScoreText.text = Score + "";
         RetryButton.SetActive(true);
     }
 
@@ -139,10 +144,10 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Reset()
     {
-        //AudioSource.Play();
         Score = 0;
         ClearGlizzies();
         RetryButton.SetActive(false);
+        PauseButton.enabled = true;
         InitializeActiveGlizzies();
         SetActive();
     }

@@ -241,7 +241,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.9150943, g: 0.7908617, b: 0.64315593, a: 0}
+  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -475,9 +475,33 @@ PrefabInstance:
       propertyPath: m_PlayOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4359055835245280055, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: BypassEffects
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4359055835245280055, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: Mute
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4359055835245280055, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 4359055835537796026, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
       propertyPath: m_audioClip
       value: 
-      objectReference: {fileID: 8300000, guid: 34fb34927d0354e7fb892ec22a0fbbf8, type: 3}
+      objectReference: {fileID: 8300000, guid: 9ad8029be7f8c4c6eaa0bbf15a0cefe2, type: 3}
+    - target: {fileID: 4359055835537796026, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4359055835537796026, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: Mute
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4359055835537796026, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}
+      propertyPath: m_Volume
+      value: 0.6
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d878e55b118b045ceba7e9ea5877e2d5, type: 3}

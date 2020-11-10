@@ -5,6 +5,9 @@
 /// </summary>
 public class Player : MonoBehaviour
 {
+    private readonly Vector3 ShrinkFactor = new Vector3(0.9f, 0.9f, 0.9f);
+    private readonly Vector3 GrowFactor = new Vector3(1.1f, 1.1f, 1.1f);
+
     /// <summary>
     /// Represents the Player's PowerManager.
     /// </summary>
@@ -15,6 +18,10 @@ public class Player : MonoBehaviour
         private set => _powerManager = value;
     }
 
+    /// <summary>
+    /// Represents the Player's HungerManager.
+    /// </summary>
+    /// <value>Gets/Sets _hungerManager.</value>
     public HungerManager HungerManager
     {
         get => _hungerManager;
@@ -31,11 +38,15 @@ public class Player : MonoBehaviour
     [SerializeField] private HungerManager _hungerManager;
     [SerializeField] private Gobbler[] Gobblers;
 
+    private Vector3 _defaultScale;
+    private int _mouthState;
+
     /// <summary>
     /// Sets the Player's sprite to the current Gobbler.
     /// </summary>
     void Start()
     {
+        ScalePlayer();
         SetGobbler();
     }
 
@@ -46,14 +57,7 @@ public class Player : MonoBehaviour
     {
         if (GameManager.IsActive)
         {
-            if (_powerManager.ActivePower == PowerManager.Power.Stink)
-            {
-                Shrink();
-            }
-            else
-            {
-                Grow();
-            }
+            Animate();
             #if UNITY_IOS || UNITY_ANDROID
                 //TiltMove();
                 DragMove();
@@ -68,8 +72,6 @@ public class Player : MonoBehaviour
             {
                 transform.position = new Vector3(CameraController.ScreenBounds.x, transform.position.y, transform.position.z);
             }
-            //TiltMove();
-            //DragMove();
         }
     }
 
@@ -80,6 +82,53 @@ public class Player : MonoBehaviour
     void OnTriggerEnter2D(Collider2D collider)
     {
         EatGlizzy(collider.GetComponent<Glizzy>());
+        _mouthState = 1;
+    }
+    
+    /// <summary>
+    /// Updates the Player's appearance.
+    /// </summary>
+    private void Animate()
+    {
+        AnimateEat();
+        AnimatePower();
+    }
+
+    /// <summary>
+    /// Updates the eating animation.
+    /// </summary>
+    private void AnimateEat()
+    {
+        switch (_mouthState)
+        {
+            case 0:
+                MouthRenderer.transform.localScale = 
+                    ScaleTowards(MouthRenderer.transform.localScale, Vector3.one, GrowFactor * 3f);
+                EyeRenderer.transform.localScale = 
+                    ScaleTowards(EyeRenderer.transform.localScale, Vector3.one, ShrinkFactor * 3f);
+                break;
+            // Close mouth for 5 frames.
+            case 5:
+                _mouthState = 0;
+                break;
+            default:
+                MouthRenderer.transform.localScale = 
+                    ScaleTowards(MouthRenderer.transform.localScale, Vector3.one * 0.1f, ShrinkFactor / 3f);
+                EyeRenderer.transform.localScale = 
+                    ScaleTowards(EyeRenderer.transform.localScale, Vector3.one * 2f, GrowFactor * 3f);
+                _mouthState++;
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Sets the Player's localScale based on the screen width.
+    /// </summary>
+    private void ScalePlayer()
+    {
+        float width = Camera.main.orthographicSize * 2f * Screen.width / Screen.height;
+        transform.localScale = new Vector3(width / 9f, width / 9f, width / 9f);
+        _defaultScale = transform.localScale;
     }
 
     /// <summary>
@@ -87,7 +136,7 @@ public class Player : MonoBehaviour
     /// </summary>
     private void TiltMove()
     {
-        Vector3 direction = new Vector3 (Input.acceleration.x, 0.0f, 0.0f);
+        Vector3 direction = new Vector3 (Input.acceleration.x, 0f, 0f);
         RigidBody.velocity = direction.normalized * Speed * 0.7f;
     }
 
@@ -112,7 +161,6 @@ public class Player : MonoBehaviour
             {
                 Vector3 touchedPos = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 10));
                 touchedPos.y = transform.position.y;
-                //transform.position = Vector3.Lerp(transform.position, touchedPos, Time.deltaTime * Speed * 1.5f);
                 transform.position = touchedPos;
             }
         }
@@ -124,15 +172,18 @@ public class Player : MonoBehaviour
     /// <param name="glizzy">The Glizzy eaten.</param>
     private void EatGlizzy(Glizzy glizzy)
     {
-        AudioController.PlayEffect(glizzy.SoundEffect);
-        HungerManager.Hunger += glizzy.HungerValue;
-        GameManager.Score += glizzy.Score;
-        if (glizzy.Power != PowerManager.Power.Normal)
+        if (glizzy.IsActive)
         {
-            PowerManager.ActivatePower(glizzy.Power);
+            AudioController.PlayEffect(glizzy.SoundEffect);
+            HungerManager.Hunger += glizzy.HungerValue;
+            GameManager.Score += glizzy.Score;
+            if (glizzy.Power != PowerManager.Power.Normal)
+            {
+                PowerManager.ActivatePower(glizzy.Power);
+            }
+            GameManager.ActiveGlizzies[glizzy.Status]--;
+            Destroy(glizzy.gameObject);
         }
-        GameManager.ActiveGlizzies[glizzy.Status]--;
-        Destroy(glizzy.gameObject);
     }
 
     /// <summary>
@@ -162,15 +213,84 @@ public class Player : MonoBehaviour
     }
 
     /// <summary>
-    /// Shrinks the player's size.
+    /// Scales the input vector towards the target vector by the scale factor.
     /// </summary>
-    private void Shrink()
+    /// <param name="input">The vector to scale.</param>
+    /// <param name="target">The target vector to scale to.</param>
+    /// <param name="scaleFactor">The scale vector to scale by.</param>
+    /// <returns></returns>
+    private Vector3 ScaleTowards(Vector3 input, Vector3 target, Vector3 scaleFactor)
     {
-        transform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+        Vector3 scale = Vector3.Scale(input, scaleFactor);
+        float scaleSize = Vector3.Magnitude(scale);
+        float inputSize = Vector3.Magnitude(input);
+        float targetSize = Vector3.Magnitude(target);
+        if (scaleSize < inputSize)
+        {
+            return scaleSize < targetSize ? target : scale;
+        }
+        else
+        {
+            return scaleSize < targetSize ? scale : target;
+        }
     }
 
-    private void Grow()
+    /// <summary>
+    /// Returns the Player's appearance to the default state.
+    /// </summary>
+    private void Normal()
     {
-        transform.localScale = Vector3.one;
+        if (_powerManager.ActivePower != PowerManager.Power.Stink)
+        {
+            transform.localScale = ScaleTowards(transform.localScale, _defaultScale, GrowFactor);
+        }
+        if (_powerManager.ActivePower != PowerManager.Power.Burn &&
+            _powerManager.ActivePower != PowerManager.Power.Stink)
+        {
+            FaceRenderer.color = Color.white;
+            EyeRenderer.color = Color.white;
+            MouthRenderer.color = Color.white;
+        }
+    }
+
+    /// <summary>
+    /// Changes the Player's appearance to the stink state.
+    /// </summary>
+    private void Stink()
+    {
+        Vector3 target = Vector3.Scale(_defaultScale, new Vector3(0.5f, 0.5f, 0.5f));
+        transform.localScale = ScaleTowards(transform.localScale, target, ShrinkFactor);
+        FaceRenderer.color = Glizzy.StinkColor;
+        EyeRenderer.color = Glizzy.StinkColor;
+        MouthRenderer.color = Color.white;
+    }
+
+    /// <summary>
+    /// Changes the Player's appearance to the burn state.
+    /// </summary>
+    private void Burn()
+    {
+        MouthRenderer.color = Glizzy.BurnColor;
+        FaceRenderer.color = Glizzy.BurnColor;
+        EyeRenderer.color = Color.white;
+    }
+
+    /// <summary>
+    /// Changes the Player's appearance based on the current Power.
+    /// </summary>
+    private void AnimatePower()
+    {
+        switch (_powerManager.ActivePower)
+        {
+            case PowerManager.Power.Stink:
+                Stink();
+                goto default;
+            case PowerManager.Power.Burn:
+                Burn();
+                goto default;
+            default:
+                Normal();
+                break;
+        }
     }
 }

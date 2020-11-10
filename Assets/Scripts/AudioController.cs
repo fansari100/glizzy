@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -10,6 +11,16 @@ public class AudioController : MonoBehaviour
     private static AudioController _instance;
 
     /// <summary>
+    /// Represents the music AudioSource.
+    /// </summary>
+    private static AudioSource Music => _audioSources["music"];
+
+    /// <summary>
+    /// Represents the effect AudioSource.
+    /// </summary>
+    private static AudioSource Effect => _audioSources["effect"];
+
+    /// <summary>
     /// Configures the music and effect AudioSource in the AudioController's children.
     /// </summary>
     void Awake()
@@ -18,14 +29,16 @@ public class AudioController : MonoBehaviour
         _audioSources = new Dictionary<string, AudioSource>();
         _audioSources.Add("music", transform.Find("MusicSource").GetComponent<AudioSource>());
         _audioSources.Add("effect", transform.Find("EffectSource").GetComponent<AudioSource>());
+        ConfigureSettings();
     }
 
     /// <summary>
-    /// Plays the title music.
+    /// Configures the mute and volume settings of the AudioSources based on PlayerPrefs.
     /// </summary>
-    void Start()
+    private static void ConfigureSettings()
     {
-        _audioSources["music"].Play();
+        _audioSources["music"].mute = !Convert.ToBoolean(PlayerPrefs.GetInt("musicMute", 1));
+        _audioSources["effect"].mute = !Convert.ToBoolean(PlayerPrefs.GetInt("effectMute", 1));
     }
 
     /// <summary>
@@ -34,17 +47,60 @@ public class AudioController : MonoBehaviour
     /// <param name="effect">The effect to play.</param>
     public static void PlayEffect(AudioClip effect)
     {
-        _audioSources["effect"].PlayOneShot(effect);
+        Effect.clip = effect;
+        Effect.PlayOneShot(effect);
     }
 
+    /// <summary>
+    /// Plays a an AudioClip with the music AudioSource.
+    /// </summary>
+    /// <param name="music">The clip to play.</param>
+    public static void PlayMusic(AudioClip music)
+    {
+        StopMusic();
+        Music.clip = music;
+        Music.Play();
+    }
+
+    /// <summary>
+    /// Replays the music AudioSource's AudioClip.
+    /// </summary>
     public static void Reset()
     {
-        _audioSources["music"].Play();
+        Music.Play();
     }
 
+    /// <summary>
+    /// Stops the music AudioSource.
+    /// </summary>
     public static void StopMusic()
     {
-        _audioSources["music"].Stop();
-        _audioSources["effect"].Play();
+        Music.Stop();
+    }
+
+    /// <summary>
+    /// Pauses/Unpauses the music AudioSource.
+    /// </summary>
+    /// <param name="isPause">Whether to pause or unpause.</param>
+    public static void TogglePause(bool isPause)
+    {
+        if (isPause) {
+            Music.Pause();
+        }
+        else {
+            Music.UnPause();
+        }
+    }
+
+    /// <summary>
+    /// Mutes/Unmutes the input AudioSource.
+    /// </summary>
+    /// <param name="audioSource">The AudioSource to mute.</param>
+    public static void ToggleMute(string audioSourceName)
+    {
+        AudioSource audioSource = _audioSources[audioSourceName];
+        audioSource.mute = !audioSource.mute;
+        PlayerPrefs.SetInt(audioSourceName + "Mute", Convert.ToInt32(!audioSource.mute));
+        PlayerPrefs.Save();
     }
 }

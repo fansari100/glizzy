@@ -8,7 +8,9 @@ public class HungerManager : MonoBehaviour
     [SerializeField] private GameManager GameManager;
     [SerializeField] private float _drainRate;
     [SerializeField] private float _freezeDrainRate;
+    [SerializeField] private float _drainTime;
     private float _currentDrainRate;
+    private float _time;
 
     /// <summary>
     /// Represent's the Player's hunger.
@@ -54,11 +56,24 @@ public class HungerManager : MonoBehaviour
 
         if (GameManager.IsActive)
         {
-            Hunger -= DrainRate;
+            DrainHunger();
             if (Hunger <= 0f)
             {
                 GameManager.EndGame();
             }
+        }
+    }
+
+    /// <summary>
+    /// Decreases the Player's hunger.
+    /// </summary>
+    private void DrainHunger()
+    {
+        _time += Time.deltaTime;
+        if (_time >= _drainTime)
+        {
+            Hunger -= DrainRate;
+            _time = 0f;
         }
     }
 

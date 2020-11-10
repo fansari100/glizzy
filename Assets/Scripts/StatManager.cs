@@ -43,5 +43,6 @@ public class StatManager : MonoBehaviour
     {
         BestScore = Mathf.Max(BestScore, score);
         Glizzies += score;
+        PlayerPrefs.Save();
     }
 }

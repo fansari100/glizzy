@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections;
 
 /// <summary>
 /// The glizzies the player eats.
@@ -13,15 +14,28 @@ public class Glizzy : MonoBehaviour
         Normal,
         Magnetic,
         Frozen,
+        Stinky,
+        Burned
     }
     
     [SerializeField] private SpriteRenderer SpriteRenderer;
     [SerializeField] private Rigidbody2D Rigidbody;
+    [SerializeField] private Animator Animator;
+    [SerializeField] private CapsuleCollider2D Collider;
+    [SerializeField] private CapsuleCollider2D Hitbox;
     [SerializeField] private PowerManager.Power _power;
     [SerializeField] private int _score;
+    [SerializeField] private int _type;
     [SerializeField] private float _speed;
     [SerializeField] private float _hungerValue;
     [SerializeField] private AudioClip _biteEffect;
+    [SerializeField] private AudioClip _defaultEffect;
+    [SerializeField] private AudioClip _bounceEffect;
+
+    private static readonly Color32 _stinkColor = new Color32(97, 149, 80, 255);
+    private static readonly Color32 _burnColor = new Color32(0, 0, 0, 255);
+    private static readonly Color32 _freezeColor = Color.white;
+    private static readonly Color32 _ironColor = new Color32();
 
     /// <summary>
     /// Represents the Power gained when eating the Glizzy.
@@ -81,14 +95,67 @@ public class Glizzy : MonoBehaviour
     /// <value>Gets/Sets Status.</value>
     public Type Status{get; set;}
 
-    public AudioClip SoundEffect {get => _biteEffect;}
+    /// <summary>
+    /// Represents the bite sound effect.
+    /// </summary>
+    /// <value>Get/Sets _biteEffect.</value>
+    public AudioClip SoundEffect
+    {
+        get => _biteEffect;
+        set => _biteEffect = _defaultEffect;
+    }
+
+    /// <summary>
+    /// Represents whether the Glizzy is active.
+    /// </summary>
+    /// <value>Gets/Sets IsActive</value>
+    public bool IsActive {get; private set;} = true;
+
+    /// <summary>
+    /// Represents the color for the stink power.
+    /// </summary>
+    /// <returns>Gets _stinkColor.</returns>
+    public static Color32 StinkColor => _stinkColor;
+
+    /// <summary>
+    /// Represents the color for the burn power.
+    /// </summary>
+    /// <returns>Gets _burnColor.</returns>
+    public static Color32 BurnColor => _burnColor;
+
+    /// <summary>
+    /// Represents the color for the magnet power.
+    /// </summary>
+    /// <returns>Gets _ironColor.</returns>
+    public static Color32 IronColor => _ironColor;
+
+    /// <summary>
+    /// Represents the color for the freeze power.
+    /// </summary>
+    /// <returns>Gets _freezeColor.</returns>
+    public static Color32 FreezeColor => _freezeColor;
+
+    /// <summary>
+    /// Configures the animation and mirror of the Glizzy.
+    /// </summary>
+    void Awake()
+    {
+        Animator.SetInteger("type", _type);
+        if (Random.Range(0, 2) == 1)
+        {
+            SpriteRenderer.flipX = true;
+        }
+    }
 
     /// <summary>
     /// Moves the GLizzy and checks if it it out of bounds.
     /// </summary>
     void Update()
     {
-        Move();
+        if (IsActive)
+        {
+            ApplyEffect();
+        }
         if (transform.position.y < -GlizzySpawner.ScreenBounds.y)
         {
             GameManager.ActiveGlizzies[Status]--;
@@ -98,18 +165,39 @@ public class Glizzy : MonoBehaviour
     }
 
     /// <summary>
-    /// Moves the Glizzy based on the player's power.
+    /// Bounces and disables the Glizzy.
     /// </summary>
-    private void Move()
+    /// <param name="collision">The physics collision.</param>
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Barrier")
+        {
+            Bounce();
+            Hitbox.enabled = false;
+            Collider.enabled = false;
+            IsActive = false;
+            StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
+        }
+    }
+    
+    /// <summary>
+    /// Updates the Glizzy's properties based on its Power.
+    /// </summary>
+    private void ApplyEffect()
     {
         switch (Status)
         {
             case Type.Magnetic:
+                SoundEffect = null;
                 MoveMagnet();
                 break;
             case Type.Frozen:
+                SpriteRenderer.color = FreezeColor;
                 MoveFreeze();
                 break;
+            case Type.Burned:
+                HungerValue = Mathf.Min(25f, HungerValue);
+                goto default;
             default:
                 MoveNormal();
                 break;
@@ -130,7 +218,8 @@ public class Glizzy : MonoBehaviour
     private void MoveMagnet()
     {
         float step = 25f * Time.deltaTime;
-        transform.position = Vector3.MoveTowards(transform.position, Player.transform.position, step);
+        Vector3 newPosition = Vector3.MoveTowards(transform.position, Player.transform.position, step);
+        transform.position = new Vector3(newPosition.x, newPosition.y, transform.position.z);
     }
 
     /// <summary>
@@ -192,5 +281,32 @@ public class Glizzy : MonoBehaviour
             Power = PowerManager.Power.Normal;
             HungerValue = 100f;
         }
+    }
+
+    /// <summary>
+    /// Applies a bounce force to the Glizzy.
+    /// </summary>
+    private void Bounce()
+    {
+        Rigidbody.gravityScale = 1f;
+        Rigidbody.AddForce(Vector2.up * 20f);
+        Rigidbody.AddTorque(Random.Range(0, 2) == 1 ? -50f : 50f);
+        AudioController.PlayEffect(_bounceEffect);
+    }
+
+    /// <summary>
+    /// Fades the Glizzy's color over a duration.
+    /// </summary>
+    /// <param name="start">The starting color.</param>
+    /// <param name="end">The target color.</param>
+    /// <param name="duration">The fade duration.</param>
+    /// <returns>An IEnumerator.</returns>
+    IEnumerator Fade(Color start, Color end, float duration) {
+        for (float t = 0f; t < duration; t += Time.deltaTime) {
+            float normalizedTime = t / duration;
+            SpriteRenderer.color = Color.Lerp(start, end, normalizedTime);
+            yield return null;
+        }
+        SpriteRenderer.color = end;
     }
 }

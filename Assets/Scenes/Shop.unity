@@ -211,6 +211,7 @@ GameObject:
   - component: {fileID: 219050661}
   - component: {fileID: 219050664}
   - component: {fileID: 219050663}
+  - component: {fileID: 219050662}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -237,6 +238,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -15}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &219050662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 219050660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 2, y: 2}
+  m_UseGraphicAlpha: 1
 --- !u!114 &219050663
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,7 +266,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38039216, g: 0.09019608, b: 0.09019608, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -467,7 +483,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 128
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1080, y: 1920}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -509,7 +525,7 @@ RectTransform:
   - {fileID: 280071326}
   - {fileID: 97292539}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -533,6 +549,67 @@ MonoBehaviour:
   - {fileID: 793174299}
   - {fileID: 97292538}
   - {fileID: 280071325}
+--- !u!1001 &577089398
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1589682311063455443, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: SceneMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: a051d7be58d8e450abf2f548d8713e3e, type: 3}
+    - target: {fileID: 3526158349363557083, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_Name
+      value: SceneConfiguration
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5277575035154458512, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4680e38264e874180b9e0bee5dfc22be, type: 3}
 --- !u!1 &586605445
 GameObject:
   m_ObjectHideFlags: 0
@@ -545,6 +622,7 @@ GameObject:
   - component: {fileID: 586605449}
   - component: {fileID: 586605448}
   - component: {fileID: 586605447}
+  - component: {fileID: 586605450}
   m_Layer: 5
   m_Name: BuyButton
   m_TagString: Untagged
@@ -590,7 +668,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -665,6 +743,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 586605445}
   m_CullTransparentMesh: 0
+--- !u!114 &586605450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586605445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 586605446}
+  _image: {fileID: 586605448}
+  _isToggle: 0
+  _playerPref: 
+  _onImage: {fileID: 21300000, guid: 630d7b9ac23914444930a8a7f0245dc0, type: 3}
+  _offImage: {fileID: 21300000, guid: 630d7b9ac23914444930a8a7f0245dc0, type: 3}
 --- !u!1 &781924998
 GameObject:
   m_ObjectHideFlags: 0
@@ -677,6 +773,7 @@ GameObject:
   - component: {fileID: 781925002}
   - component: {fileID: 781925001}
   - component: {fileID: 781925000}
+  - component: {fileID: 781925003}
   m_Layer: 5
   m_Name: HomeButton
   m_TagString: Untagged
@@ -721,7 +818,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -808,6 +905,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 781924998}
   m_CullTransparentMesh: 0
+--- !u!114 &781925003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 781924998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 781924999}
+  _image: {fileID: 781925001}
+  _isToggle: 0
+  _playerPref: 
+  _onImage: {fileID: 21300000, guid: 0d92ff10000864961ad2e8680426dd1a, type: 3}
+  _offImage: {fileID: 21300000, guid: 0d92ff10000864961ad2e8680426dd1a, type: 3}
 --- !u!1 &793174299
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,7 +1057,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1015798257
 GameObject:
@@ -1031,6 +1146,7 @@ GameObject:
   - component: {fileID: 1288552022}
   - component: {fileID: 1288552021}
   - component: {fileID: 1288552020}
+  - component: {fileID: 1288552023}
   m_Layer: 5
   m_Name: LeftButton
   m_TagString: Untagged
@@ -1075,7 +1191,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1150,6 +1266,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1288552018}
   m_CullTransparentMesh: 0
+--- !u!114 &1288552023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1288552018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 1288552019}
+  _image: {fileID: 1288552021}
+  _isToggle: 0
+  _playerPref: 
+  _onImage: {fileID: 21300000, guid: 0d92ff10000864961ad2e8680426dd1a, type: 3}
+  _offImage: {fileID: 21300000, guid: 0d92ff10000864961ad2e8680426dd1a, type: 3}
 --- !u!1 &1422114305
 GameObject:
   m_ObjectHideFlags: 0
@@ -1241,6 +1375,7 @@ GameObject:
   - component: {fileID: 1779953539}
   - component: {fileID: 1779953538}
   - component: {fileID: 1779953537}
+  - component: {fileID: 1779953540}
   m_Layer: 5
   m_Name: RightButton
   m_TagString: Untagged
@@ -1285,7 +1420,7 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 0
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
@@ -1360,6 +1495,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1779953535}
   m_CullTransparentMesh: 0
+--- !u!114 &1779953540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1779953535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4204d0552437455cadb66469f67c539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _rt: {fileID: 1779953536}
+  _image: {fileID: 1779953538}
+  _isToggle: 0
+  _playerPref: 
+  _onImage: {fileID: 21300000, guid: 0d92ff10000864961ad2e8680426dd1a, type: 3}
+  _offImage: {fileID: 21300000, guid: 0d92ff10000864961ad2e8680426dd1a, type: 3}
 --- !u!1 &2120461908
 GameObject:
   m_ObjectHideFlags: 0
@@ -1371,6 +1524,7 @@ GameObject:
   - component: {fileID: 2120461909}
   - component: {fileID: 2120461911}
   - component: {fileID: 2120461910}
+  - component: {fileID: 2120461912}
   m_Layer: 5
   m_Name: Glizzies
   m_TagString: Untagged
@@ -1410,7 +1564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.38039216, g: 0.09019608, b: 0.09019608, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1439,6 +1593,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2120461908}
   m_CullTransparentMesh: 0
+--- !u!114 &2120461912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120461908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 2, y: 2}
+  m_UseGraphicAlpha: 1
 --- !u!1 &2124834682
 GameObject:
   m_ObjectHideFlags: 0
