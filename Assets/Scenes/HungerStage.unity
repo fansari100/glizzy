@@ -2099,6 +2099,7 @@ MonoBehaviour:
   GameManager: {fileID: 341180296}
   _drainRate: 2
   _freezeDrainRate: 0.01
+  _drainTime: 0.03333333
 --- !u!1 &1592524658
 GameObject:
   m_ObjectHideFlags: 0
