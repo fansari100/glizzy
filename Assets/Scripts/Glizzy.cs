@@ -14,6 +14,8 @@ public class Glizzy : MonoBehaviour
         Normal,
         Magnetic,
         Frozen,
+        Stinky,
+        Burned
     }
     
     [SerializeField] private SpriteRenderer SpriteRenderer;
@@ -193,6 +195,9 @@ public class Glizzy : MonoBehaviour
                 SpriteRenderer.color = FreezeColor;
                 MoveFreeze();
                 break;
+            case Type.Burned:
+                HungerValue = Mathf.Min(25f, HungerValue);
+                goto default;
             default:
                 MoveNormal();
                 break;

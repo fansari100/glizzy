@@ -64,6 +64,9 @@ public class HungerManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Decreases the Player's hunger.
+    /// </summary>
     private void DrainHunger()
     {
         _time += Time.deltaTime;

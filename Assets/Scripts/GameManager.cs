@@ -58,9 +58,10 @@ public class GameManager : MonoBehaviour
     private void InitializeActiveGlizzies()
     {
         ActiveGlizzies = new Dictionary<Glizzy.Type, int>();
-        ActiveGlizzies[Glizzy.Type.Normal] = 0;
-        ActiveGlizzies[Glizzy.Type.Magnetic] = 0;
-        ActiveGlizzies[Glizzy.Type.Frozen] = 0;
+        foreach (Glizzy.Type type in Enum.GetValues(typeof(Glizzy.Type)))
+        {
+            ActiveGlizzies[type] = 0;
+        }
     }
 
     /// <summary>

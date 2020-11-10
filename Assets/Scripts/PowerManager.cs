@@ -125,6 +125,8 @@ public class PowerManager : MonoBehaviour
                 return Glizzy.Type.Magnetic;
             case Power.Freeze:
                 return Glizzy.Type.Frozen;
+            case Power.Burn:
+                return Glizzy.Type.Burned;
             default:
                 return Glizzy.Type.Normal;
         }
