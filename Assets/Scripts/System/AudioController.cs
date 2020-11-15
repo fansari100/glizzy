@@ -37,8 +37,8 @@ public class AudioController : MonoBehaviour
     /// </summary>
     private static void ConfigureSettings()
     {
-        _audioSources["music"].mute = !Convert.ToBoolean(PlayerPrefs.GetInt("musicMute", 1));
-        _audioSources["effect"].mute = !Convert.ToBoolean(PlayerPrefs.GetInt("effectMute", 1));
+        _audioSources["music"].mute = !Convert.ToBoolean(StatManager.MusicMute);
+        _audioSources["effect"].mute = !Convert.ToBoolean(StatManager.EffectMute);
     }
 
     /// <summary>
@@ -99,8 +99,15 @@ public class AudioController : MonoBehaviour
     public static void ToggleMute(string audioSourceName)
     {
         AudioSource audioSource = _audioSources[audioSourceName];
+        if (audioSourceName == "music")
+        {
+            StatManager.MusicMute = Convert.ToInt32(audioSource.mute);
+        }
+        else
+        {
+            StatManager.EffectMute = Convert.ToInt32(audioSource.mute);
+        }
         audioSource.mute = !audioSource.mute;
-        PlayerPrefs.SetInt(audioSourceName + "Mute", Convert.ToInt32(!audioSource.mute));
         PlayerPrefs.Save();
     }
 }

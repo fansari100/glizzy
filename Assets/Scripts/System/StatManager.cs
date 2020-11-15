@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System;
 
 /// <summary>
 /// Manages the player's stats.
@@ -28,11 +29,31 @@ public class StatManager : MonoBehaviour
     /// <summary>
     /// Represents the name of the player's current Gobbler.
     /// </summary>
-    /// <value>Gets/Sets the value of key "currentGobbler.</value>
+    /// <value>Gets/Sets the value of key "currentGobbler".</value>
     public static string CurrentGobbler
     {
         get => PlayerPrefs.GetString("currentGobbler", "Chad");
         set => PlayerPrefs.SetString("currentGobbler", value);
+    }
+
+    /// <summary>
+    /// Represents the player's music mute status.
+    /// </summary>
+    /// <value>Gets/Sets the value of key musicMute".</value>
+    public static int MusicMute
+    {
+        get => PlayerPrefs.GetInt("musicMute", 1);
+        set => PlayerPrefs.SetInt("musicMute", value);
+    }
+
+    /// <summary>
+    /// Represents the player's effect mute status.
+    /// </summary>
+    /// <value>Gets/Sets the value of key effectMute".</value>
+    public static int EffectMute
+    {
+        get => PlayerPrefs.GetInt("effectMute", 1);
+        set => PlayerPrefs.SetInt("effectMute", value);
     }
 
     /// <summary>
