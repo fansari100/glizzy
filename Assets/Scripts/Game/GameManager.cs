@@ -9,7 +9,7 @@ using System.Collections.Generic;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Text ScoreText;
-    [SerializeField] private GameObject RetryButton;
+    [SerializeField] private GameObject GameOver;
     [SerializeField] private Text BestScoreText;
     [SerializeField] private Text CurrentScoreText;
     [SerializeField] private Player Player;
@@ -76,7 +76,7 @@ public class GameManager : MonoBehaviour
         StatManager.SaveRound(Score);
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
         CurrentScoreText.text = Score + "";
-        RetryButton.SetActive(true);
+        GameOver.SetActive(true);
     }
 
     /// <summary>
@@ -146,7 +146,7 @@ public class GameManager : MonoBehaviour
     {
         Score = 0;
         ClearGlizzies();
-        RetryButton.SetActive(false);
+        GameOver.SetActive(false);
         PauseButton.enabled = true;
         InitializeActiveGlizzies();
         SetActive();
