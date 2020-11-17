@@ -289,7 +289,7 @@ public class Glizzy : MonoBehaviour
     private void Bounce()
     {
         Rigidbody.gravityScale = 1f;
-        Rigidbody.AddForce(Vector2.up * 20f);
+        Rigidbody.AddForce(Vector2.up * 10f);
         Rigidbody.AddTorque(Random.Range(0, 2) == 1 ? -50f : 50f);
         AudioController.PlayEffect(_bounceEffect);
     }
