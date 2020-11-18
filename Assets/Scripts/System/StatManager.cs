@@ -55,6 +55,18 @@ public class StatManager : MonoBehaviour
         get => PlayerPrefs.GetInt("effectMute", 0);
         set => PlayerPrefs.SetInt("effectMute", value);
     }
+
+    public static int EatCount
+    {
+        get => PlayerPrefs.GetInt("eatCount", 0);
+        set => PlayerPrefs.SetInt("eatCount", value);
+    }
+
+    public static int BestCombo
+    {
+        get => PlayerPrefs.GetInt("bestCombo", 0);
+        set => PlayerPrefs.SetInt("bestCombo", value);
+    }
     
     public static int StinkCount
     {

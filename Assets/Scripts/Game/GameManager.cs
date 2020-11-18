@@ -74,7 +74,7 @@ public class GameManager : MonoBehaviour
         AudioController.StopMusic();
         AudioController.PlayEffect(GameOverEffect);
         PauseButton.enabled = false;
-        StatManager.SaveRound(Score);
+        UpdateStats();
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
         CurrentScoreText.text = Score + "";
         GameOver.SetActive(true);
@@ -139,6 +139,12 @@ public class GameManager : MonoBehaviour
         PauseButton.enabled = true;
         PauseScreen.SetActive(false);
         SetActive();
+    }
+
+    private void UpdateStats()
+    {
+        StatManager.BestCombo = Mathf.Max(StatManager.BestCombo, Player.Combo);
+        StatManager.SaveRound(Score);
     }
 
     /// <summary>

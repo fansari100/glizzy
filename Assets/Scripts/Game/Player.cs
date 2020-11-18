@@ -180,6 +180,7 @@ public class Player : MonoBehaviour
             AudioController.PlayEffect(glizzy.SoundEffect);
             HungerManager.Hunger += glizzy.HungerValue;
             GameManager.Score += glizzy.Score;
+            StatManager.EatCount++;
             if (glizzy.Power != PowerManager.Power.Normal)
             {
                 StatManager.UpdateCount(glizzy.Power);

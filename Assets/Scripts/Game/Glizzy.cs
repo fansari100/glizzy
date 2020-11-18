@@ -176,10 +176,11 @@ public class Glizzy : MonoBehaviour
             IsActive = false;
             StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
             GameManager.ActiveGlizzies[Status]--;
-            Player.HungerManager.Hunger -= Mathf.Max(0f, HungerValue);
+            Player.HungerManager.Hunger -= Mathf.Max(0f, Mathf.Min(HungerValue, 50) * 3f);
             if (Power != PowerManager.Power.Burn && 
                 Power != PowerManager.Power.Stink)
             {
+                StatManager.BestCombo = Mathf.Max(StatManager.BestCombo, Player.Combo);
                 Player.Combo = 0;
             }
         }
