@@ -9,7 +9,7 @@ using System.Collections.Generic;
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Text ScoreText;
-    [SerializeField] private GameObject RetryButton;
+    [SerializeField] private GameObject GameOver;
     [SerializeField] private Text BestScoreText;
     [SerializeField] private Text CurrentScoreText;
     [SerializeField] private Player Player;
@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject PauseScreen;
     [SerializeField] private Button PauseButton;
     [SerializeField] private AudioClip GameOverEffect;
+    [SerializeField] private AchievementTracker AchievementTracker;
     
     /// <summary>
     /// Represents the counts of each Glizzy.Type on screen.
@@ -73,10 +74,10 @@ public class GameManager : MonoBehaviour
         AudioController.StopMusic();
         AudioController.PlayEffect(GameOverEffect);
         PauseButton.enabled = false;
-        StatManager.SaveRound(Score);
+        UpdateStats();
         BestScoreText.text = "Best: " + StatManager.BestScore.ToString();
         CurrentScoreText.text = Score + "";
-        RetryButton.SetActive(true);
+        GameOver.SetActive(true);
     }
 
     /// <summary>
@@ -87,6 +88,7 @@ public class GameManager : MonoBehaviour
         AudioController.Reset();
         GlizzySpawner.Reset();
         Player.Reset();
+        AchievementTracker.Reset();
         Reset();
     }
 
@@ -139,6 +141,12 @@ public class GameManager : MonoBehaviour
         SetActive();
     }
 
+    private void UpdateStats()
+    {
+        StatManager.BestCombo = Mathf.Max(StatManager.BestCombo, Player.Combo);
+        StatManager.SaveRound(Score);
+    }
+
     /// <summary>
     /// Resets the game system's status.
     /// </summary>
@@ -146,7 +154,7 @@ public class GameManager : MonoBehaviour
     {
         Score = 0;
         ClearGlizzies();
-        RetryButton.SetActive(false);
+        GameOver.SetActive(false);
         PauseButton.enabled = true;
         InitializeActiveGlizzies();
         SetActive();
