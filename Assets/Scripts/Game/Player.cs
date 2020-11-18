@@ -28,6 +28,8 @@ public class Player : MonoBehaviour
         private set => _hungerManager = value;
     }
 
+    public static int Combo {get; set;} = 0;
+
     [SerializeField] private float Speed;
     [SerializeField] private Rigidbody2D RigidBody;
     [SerializeField] private SpriteRenderer FaceRenderer;
@@ -174,14 +176,17 @@ public class Player : MonoBehaviour
     {
         if (glizzy.IsActive)
         {
+            Combo++;
             AudioController.PlayEffect(glizzy.SoundEffect);
             HungerManager.Hunger += glizzy.HungerValue;
             GameManager.Score += glizzy.Score;
             if (glizzy.Power != PowerManager.Power.Normal)
             {
+                StatManager.UpdateCount(glizzy.Power);
                 PowerManager.ActivatePower(glizzy.Power);
             }
             GameManager.ActiveGlizzies[glizzy.Status]--;
+            glizzy.IsActive = false;
             Destroy(glizzy.gameObject);
         }
     }
@@ -191,6 +196,7 @@ public class Player : MonoBehaviour
     /// </summary>
     public void Reset()
     {
+        Combo = 0;
         PowerManager.Reset();
         HungerManager.Reset();
     }
@@ -219,7 +225,7 @@ public class Player : MonoBehaviour
     /// <param name="target">The target vector to scale to.</param>
     /// <param name="scaleFactor">The scale vector to scale by.</param>
     /// <returns></returns>
-    private Vector3 ScaleTowards(Vector3 input, Vector3 target, Vector3 scaleFactor)
+    public static Vector3 ScaleTowards(Vector3 input, Vector3 target, Vector3 scaleFactor)
     {
         Vector3 scale = Vector3.Scale(input, scaleFactor);
         float scaleSize = Vector3.Magnitude(scale);

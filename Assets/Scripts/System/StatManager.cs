@@ -52,8 +52,61 @@ public class StatManager : MonoBehaviour
     /// <value>Gets/Sets the value of key effectMute".</value>
     public static int EffectMute
     {
-        get => PlayerPrefs.GetInt("effectMute", 1);
+        get => PlayerPrefs.GetInt("effectMute", 0);
         set => PlayerPrefs.SetInt("effectMute", value);
+    }
+    
+    public static int StinkCount
+    {
+        get => PlayerPrefs.GetInt("stinkCount", 0);
+        set => PlayerPrefs.SetInt("stinkCount", value);
+    }
+
+    public static int BurnCount
+    {
+        get => PlayerPrefs.GetInt("burnCount", 0);
+        set => PlayerPrefs.SetInt("burnCount", value);
+    }
+
+    public static int FreezeCount
+    {
+        get => PlayerPrefs.GetInt("freezeCount", 0);
+        set => PlayerPrefs.SetInt("freezeCount", value);
+    }
+
+    public static int MagnetCount
+    {
+        get => PlayerPrefs.GetInt("magnetCount", 0);
+        set => PlayerPrefs.SetInt("magnetCount", value);
+    }
+
+    public static void UpdateCount(PowerManager.Power power)
+    {
+        switch(power)
+        {
+            case PowerManager.Power.Burn:
+                BurnCount++;
+                break;
+            case PowerManager.Power.Stink:
+                StinkCount++;
+                break;
+            case PowerManager.Power.Freeze:
+                FreezeCount++;
+                break;
+            case PowerManager.Power.Magnet:
+                MagnetCount++;
+                break;
+        }
+    }
+
+    public static void Achieve(string achievement)
+    {
+        PlayerPrefs.SetInt(achievement, 1);
+    }
+    
+    public static bool IsAchieved(string achievement)
+    {
+        return PlayerPrefs.GetInt(achievement, 0) == 1;
     }
 
     /// <summary>

@@ -109,7 +109,7 @@ public class Glizzy : MonoBehaviour
     /// Represents whether the Glizzy is active.
     /// </summary>
     /// <value>Gets/Sets IsActive</value>
-    public bool IsActive {get; private set;} = true;
+    public bool IsActive {get; set;} = true;
 
     /// <summary>
     /// Represents the color for the stink power.
@@ -158,8 +158,6 @@ public class Glizzy : MonoBehaviour
         }
         if (transform.position.y < -GlizzySpawner.ScreenBounds.y)
         {
-            GameManager.ActiveGlizzies[Status]--;
-            Player.HungerManager.Hunger -= Mathf.Max(0f, HungerValue);
             Destroy(gameObject);
         }
     }
@@ -177,6 +175,13 @@ public class Glizzy : MonoBehaviour
             Collider.enabled = false;
             IsActive = false;
             StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
+            GameManager.ActiveGlizzies[Status]--;
+            Player.HungerManager.Hunger -= Mathf.Max(0f, HungerValue);
+            if (Power != PowerManager.Power.Burn && 
+                Power != PowerManager.Power.Stink)
+            {
+                Player.Combo = 0;
+            }
         }
     }
     

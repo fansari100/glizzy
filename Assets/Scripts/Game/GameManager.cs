@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject PauseScreen;
     [SerializeField] private Button PauseButton;
     [SerializeField] private AudioClip GameOverEffect;
+    [SerializeField] private AchievementTracker AchievementTracker;
     
     /// <summary>
     /// Represents the counts of each Glizzy.Type on screen.
@@ -87,6 +88,7 @@ public class GameManager : MonoBehaviour
         AudioController.Reset();
         GlizzySpawner.Reset();
         Player.Reset();
+        AchievementTracker.Reset();
         Reset();
     }
 
