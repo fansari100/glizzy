@@ -52,13 +52,23 @@ public class GlizzySpawner : MonoBehaviour
     /// <returns>True if can spawn a Glizzy. False if cannot.</returns>
     private bool canSpawn()
     {
-        if (GameManager.ActiveGlizzies[Glizzy.Type.Frozen] < 0)
+        if (_spawnTime >= _spawnGap)
         {
-            GameManager.ActiveGlizzies[Glizzy.Type.Frozen] = 0;
+            if (Player.PowerManager.ActivePower == PowerManager.Power.Freeze)
+            {
+                return true;
+            }
+            if (GameManager.ActiveGlizzies[Glizzy.Type.Frozen] == 0)
+            {
+                return true;
+            }
+            if (GameObject.FindGameObjectsWithTag("Glizzy").Length == 0)
+            {
+                GameManager.InitializeActiveGlizzies();
+                return true;
+            }
         }
-        return (_spawnTime >= _spawnGap) &&
-        // We don't want to spawn Glizzies while there are still frozen ones dropping.
-        (Player.PowerManager.ActivePower == PowerManager.Power.Freeze || GameManager.ActiveGlizzies[Glizzy.Type.Frozen] == 0);
+        return false;
     }
 
     /// <summary>

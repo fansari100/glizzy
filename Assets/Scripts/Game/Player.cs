@@ -187,7 +187,6 @@ public class Player : MonoBehaviour
                 StatManager.UpdateCount(glizzy.Power);
                 PowerManager.ActivatePower(glizzy.Power);
             }
-            GameManager.ActiveGlizzies[glizzy.Status]--;
             glizzy.IsActive = false;
             Destroy(glizzy.gameObject);
         }

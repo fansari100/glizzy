@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1f;
         SceneLoader.SetActive(gameObject.scene);
         IsActive = true;
+        ActiveGlizzies = new Dictionary<Glizzy.Type, int>();
         InitializeActiveGlizzies();
         Score = 0;
     }
@@ -56,9 +57,8 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Initializes the counts for each Glizzy.Type.
     /// </summary>
-    private void InitializeActiveGlizzies()
+    public void InitializeActiveGlizzies()
     {
-        ActiveGlizzies = new Dictionary<Glizzy.Type, int>();
         foreach (Glizzy.Type type in Enum.GetValues(typeof(Glizzy.Type)))
         {
             ActiveGlizzies[type] = 0;

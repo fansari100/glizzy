@@ -162,20 +162,24 @@ public class Glizzy : MonoBehaviour
         }
     }
 
+    void OnDestroy()
+    {
+        GameManager.ActiveGlizzies[Status]--;
+    }
+
     /// <summary>
     /// Bounces and disables the Glizzy.
     /// </summary>
     /// <param name="collision">The physics collision.</param>
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Barrier")
+        if (collision.gameObject.tag == "Barrier" && IsActive)
         {
             Bounce();
             Hitbox.enabled = false;
             Collider.enabled = false;
             IsActive = false;
             StartCoroutine(Fade(SpriteRenderer.color, Color.clear, 1f));
-            GameManager.ActiveGlizzies[Status]--;
             Player.HungerManager.Hunger -= Mathf.Max(0f, Mathf.Min(HungerValue, 50) * 3f);
             if (Power != PowerManager.Power.Burn && 
                 Power != PowerManager.Power.Stink)
