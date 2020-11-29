@@ -50,6 +50,7 @@ public class Player : MonoBehaviour
     {
         ScalePlayer();
         SetGobbler();
+        Combo = 0;
     }
 
     /// <summary>
