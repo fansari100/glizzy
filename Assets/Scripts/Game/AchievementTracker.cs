@@ -19,6 +19,7 @@ public class AchievementTracker : MonoBehaviour
         if (Player.Combo != _prevCombo)
         {
             AchievementText.text = Player.Combo + "x";
+            AchievementText.fontSize = 100;
             AchievementPanel.SetActive(Player.Combo > 0);
             _state = 1;
             _prevCombo = Player.Combo;
