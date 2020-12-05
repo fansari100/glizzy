@@ -35,6 +35,10 @@ PrefabInstance:
       propertyPath: _mouth
       value: 
       objectReference: {fileID: 21300000, guid: 6bff12c3839d042dba0e94684e125124, type: 3}
+    - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
+      propertyPath: _eyeBack
+      value: 
+      objectReference: {fileID: 21300000, guid: b290d35133b2a4b3192e3ba828c27a03, type: 3}
     - target: {fileID: 5270504655040672083, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
