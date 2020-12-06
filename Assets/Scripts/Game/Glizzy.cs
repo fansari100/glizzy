@@ -202,13 +202,14 @@ public class Glizzy : MonoBehaviour
                 MoveMagnet();
                 break;
             case Type.Frozen:
-                SpriteRenderer.color = FreezeColor;
+                Animator.SetFloat("speed", 0.3f);
                 MoveFreeze();
                 break;
             case Type.Burned:
                 HungerValue = Mathf.Min(25f, HungerValue);
                 goto default;
             default:
+                Animator.SetFloat("speed", 2f);
                 MoveNormal();
                 break;
         }
