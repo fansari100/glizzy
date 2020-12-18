@@ -52,7 +52,7 @@ public class StatManager : MonoBehaviour
     /// <value>Gets/Sets the value of key effectMute".</value>
     public static int EffectMute
     {
-        get => PlayerPrefs.GetInt("effectMute", 0);
+        get => PlayerPrefs.GetInt("effectMute", 1);
         set => PlayerPrefs.SetInt("effectMute", value);
     }
 
