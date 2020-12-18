@@ -24,6 +24,7 @@ public class AchievementTracker : MonoBehaviour
             _state = 1;
             _prevCombo = Player.Combo;
         }
+        SetColor();
         /*
         int score = GameManager.Score;
         if (score != _prevScore && score % ScoreTarget == 0)
@@ -49,6 +50,34 @@ public class AchievementTracker : MonoBehaviour
                 break;
         }
         */
+    }
+
+    private void SetColor()
+    {
+        if (Player.Combo <= 51)
+        {
+            AchievementText.color = new Color32(255, (byte)(Player.Combo * 5), 0, 255);
+        }
+        else if (Player.Combo <=  102)
+        {
+            AchievementText.color = new Color32((byte)(510 - Player.Combo * 5), 255, 0, 255);
+        }
+        else if (Player.Combo <= 153)
+        {
+            AchievementText.color = new Color32(0, 255, (byte)(Player.Combo * 5 - 765), 255);
+        }
+        else if (Player.Combo <= 204)
+        {
+            AchievementText.color = new Color32(0, (byte)(1020 - Player.Combo * 5), 255, 255);
+        }
+        else if (Player.Combo <= 255)
+        {
+            AchievementText.color = new Color32((byte)(Player.Combo * 5 - 1275), 0, 255, 255);
+        }
+        else
+        {
+            AchievementText.color = new Color32(255, 0, 255, 255);
+        }
     }
 
     private void AnimateAchievement()
