@@ -9,8 +9,10 @@ public class HungerManager : MonoBehaviour
     [SerializeField] private float _drainRate;
     [SerializeField] private float _freezeDrainRate;
     [SerializeField] private float _drainTime;
+    [SerializeField] private RectTransform RectTransform;
     private float _currentDrainRate;
     private float _time;
+    private Vector3 _startingPosition = Vector3.zero;
 
     /// <summary>
     /// Represent's the Player's hunger.
@@ -57,11 +59,43 @@ public class HungerManager : MonoBehaviour
         if (GameManager.IsActive)
         {
             DrainHunger();
+            //if (Hunger < 0.5f * HungerScale)
+            //{
+                Animate();
+            //}
             if (Hunger <= 0f)
             {
                 GameManager.EndGame();
             }
         }
+    }
+
+    private void Animate()
+    {
+        if (_startingPosition == Vector3.zero)
+        {
+            _startingPosition = RectTransform.anchoredPosition3D;
+        }
+        float proportion = Hunger / HungerScale;
+        float rate = 1f;
+        if (proportion > 0.75f)
+        {
+            rate = 1f;
+        }
+        else if (proportion > 0.5f)
+        {
+            rate = 10f;
+        }
+        else if (proportion > 0.25f)
+        {
+            rate = 30f;
+        }
+        else
+        {
+            rate = 50f;
+        }
+        float x = Mathf.Sin(Time.time * rate) * 10f + _startingPosition.x;
+        RectTransform.anchoredPosition3D = new Vector3(x, RectTransform.anchoredPosition3D.y, _startingPosition.z);
     }
 
     /// <summary>

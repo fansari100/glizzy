@@ -48,3 +48,4 @@ MonoBehaviour:
   _face: {fileID: 21300000, guid: 543ba926b963f43098961868dccff945, type: 3}
   _eye: {fileID: 21300000, guid: f1125e045b8f44c93ab9de54d808bc97, type: 3}
   _mouth: {fileID: 21300000, guid: d52a84bfa4d3541728fcc1f682f08b8d, type: 3}
+  _eyeBack: {fileID: 21300000, guid: af2ef9daab5f54e47850fd99117038df, type: 3}

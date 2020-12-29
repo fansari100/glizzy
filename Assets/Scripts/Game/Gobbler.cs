@@ -10,6 +10,7 @@ public class Gobbler : MonoBehaviour
     [SerializeField] private Sprite _face;
     [SerializeField] private Sprite _eye;
     [SerializeField] private Sprite _mouth;
+    [SerializeField] private Sprite _eyeBack;
     
     /// <summary>
     /// Represents the Gobbler's name.
@@ -35,6 +36,11 @@ public class Gobbler : MonoBehaviour
     /// Represents the Gobbler's eye sprite.
     /// </summary>
     public Sprite Eye => _eye;
+
+    /// <summary>
+    /// Represents the Gobbler's back eye sprite.
+    /// </summary>
+    public Sprite EyeBack => _eyeBack;
 
     /// <summary>
     /// Represents the Gobbler's mouth sprite.

@@ -31,6 +31,10 @@ PrefabInstance:
       propertyPath: _price
       value: 1000
       objectReference: {fileID: 0}
+    - target: {fileID: 4637059288493097089, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
+      propertyPath: _eyeBack
+      value: 
+      objectReference: {fileID: 21300000, guid: 981994a6a06914e37aa007031902426c, type: 3}
     - target: {fileID: 5270504655040672083, guid: 457f4afbce7604234a17814c39379bf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

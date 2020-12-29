@@ -34,6 +34,7 @@ public class Player : MonoBehaviour
     [SerializeField] private Rigidbody2D RigidBody;
     [SerializeField] private SpriteRenderer FaceRenderer;
     [SerializeField] private SpriteRenderer EyeRenderer;
+    [SerializeField] private SpriteRenderer EyeBackRenderer;
     [SerializeField] private SpriteRenderer MouthRenderer;
     [SerializeField] private GameManager GameManager;
     [SerializeField] private PowerManager _powerManager;
@@ -50,6 +51,7 @@ public class Player : MonoBehaviour
     {
         ScalePlayer();
         SetGobbler();
+        Combo = 0;
     }
 
     /// <summary>
@@ -108,6 +110,8 @@ public class Player : MonoBehaviour
                     ScaleTowards(MouthRenderer.transform.localScale, Vector3.one, GrowFactor * 3f);
                 EyeRenderer.transform.localScale = 
                     ScaleTowards(EyeRenderer.transform.localScale, Vector3.one, ShrinkFactor * 3f);
+                EyeBackRenderer.transform.localScale = 
+                    ScaleTowards(EyeBackRenderer.transform.localScale, Vector3.one, ShrinkFactor * 3f);
                 break;
             // Close mouth for 5 frames.
             case 5:
@@ -118,6 +122,8 @@ public class Player : MonoBehaviour
                     ScaleTowards(MouthRenderer.transform.localScale, Vector3.one * 0.1f, ShrinkFactor / 3f);
                 EyeRenderer.transform.localScale = 
                     ScaleTowards(EyeRenderer.transform.localScale, Vector3.one * 2f, GrowFactor * 3f);
+                EyeBackRenderer.transform.localScale = 
+                    ScaleTowards(EyeBackRenderer.transform.localScale, Vector3.one * 2f, GrowFactor * 3f);
                 _mouthState++;
                 break;
         }
@@ -186,7 +192,6 @@ public class Player : MonoBehaviour
                 StatManager.UpdateCount(glizzy.Power);
                 PowerManager.ActivatePower(glizzy.Power);
             }
-            GameManager.ActiveGlizzies[glizzy.Status]--;
             glizzy.IsActive = false;
             Destroy(glizzy.gameObject);
         }
@@ -213,6 +218,7 @@ public class Player : MonoBehaviour
             {
                 FaceRenderer.sprite = gobbler.Face;
                 EyeRenderer.sprite = gobbler.Eye;
+                EyeBackRenderer.sprite = gobbler.EyeBack;
                 MouthRenderer.sprite = gobbler.Mouth;
                 break;
             }
@@ -256,6 +262,7 @@ public class Player : MonoBehaviour
         {
             FaceRenderer.color = Color.white;
             EyeRenderer.color = Color.white;
+            EyeBackRenderer.color = Color.white;
             MouthRenderer.color = Color.white;
         }
     }
@@ -269,6 +276,7 @@ public class Player : MonoBehaviour
         transform.localScale = ScaleTowards(transform.localScale, target, ShrinkFactor);
         FaceRenderer.color = Glizzy.StinkColor;
         EyeRenderer.color = Glizzy.StinkColor;
+        EyeBackRenderer.color = Glizzy.StinkColor;
         MouthRenderer.color = Color.white;
     }
 
@@ -280,6 +288,7 @@ public class Player : MonoBehaviour
         MouthRenderer.color = Glizzy.BurnColor;
         FaceRenderer.color = Glizzy.BurnColor;
         EyeRenderer.color = Color.white;
+        EyeBackRenderer.color = Color.white;
     }
 
     /// <summary>
